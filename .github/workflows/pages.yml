@@ -1,8 +1,10 @@
 name: pages
 
-# Build and publish the documentation site. Pages is configured with
-# "GitHub Actions" as its source, not "deploy from a branch": the theme is
-# pulled with jekyll-remote-theme and the build stays under our control.
+# Build and publish the documentation site.
+#
+# `enablement: true` lets the action create the Pages site on first run, so
+# the repository does not have to be configured by hand beforehand. It also
+# switches the source to GitHub Actions, which is what this workflow needs.
 
 on:
   push:
@@ -29,8 +31,12 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      # No --baseurl here: _config.yml already carries "/elwintech", and the
+      # local preview has to agree with what is published.
       - name: Build
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@v3

@@ -2,7 +2,8 @@
 title: Puits
 layout: default
 parent: Eau extérieure
-nav_order: 2
+pole: eau
+nav_order: 4
 permalink: /projets/puits/
 lang: fr
 ---

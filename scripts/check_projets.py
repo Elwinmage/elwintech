@@ -17,7 +17,16 @@ What it refuses:
   * a page of projets/ that no project points at: it would stay in the menu
     after its project was removed from _data/projets.yml
   * a pôle declared in _data/poles.yml with no page of its own
-  * a language key missing from a `resume` map
+  * a language key missing from a `resume` map, or from the `noms` of a pôle
+  * a language of _data/langues.yml without its _langues/<code>.yml, its block
+    in _data/interface.yml, its `exclude` entries or its place in the workflow
+  * a translated page that disagrees with its French original (`lang`,
+    permalink, menu position, pôle) or whose `parent` is not the title of its
+    pôle in that language: it would drop out of the menu
+  * a translated page with no French original
+
+A page that exists in French only is not an error: visitors of the other
+languages are sent to the French one. It is listed as a note.
 """
 
 from __future__ import annotations
@@ -34,8 +43,11 @@ ROOT = Path(__file__).resolve().parent.parent
 STATUSES = {"publie", "en-cours", "idee"}
 FAMILIES = {"affichage", "integration", "infrastructure", "contenu", "materiel"}
 REQUIRED = {"slug", "nom", "poles", "statut", "resume"}
-# Folders holding pages; README.md and the like are not published.
-PAGE_GLOBS = ("index.md", "poles/*.md", "projets/*.md", "??/**/*.md")
+# Pages of one language, relative to its folder (the root for the default
+# language, <code>/ for the others). README.md and the like are not published.
+PAGE_GLOBS = ("index.md", "poles/*.md", "projets/*.md")
+# Front matter a translation must share with its French original.
+SAME_KEYS = ("layout", "nav_order", "permalink", "has_children", "pole")
 
 errors: list[str] = []
 leftovers: list[str] = []  # unpublished pages waiting for a `git rm`
@@ -55,17 +67,21 @@ def front_matter(path: Path) -> dict:
     return yaml.safe_load(raw) or {}
 
 
-def pages() -> list[Path]:
+def pages(folder: Path = ROOT) -> list[Path]:
+    """Pages of the language living in `folder`."""
     found: list[Path] = []
     for pattern in PAGE_GLOBS:
-        found += sorted(ROOT.glob(pattern))
+        found += sorted(folder.glob(pattern))
     return found
 
 
-def check_pages() -> set[str]:
-    """Layout and images of every page; returns the permalinks served."""
-    permalinks: set[str] = set()
-    for path in pages():
+def check_pages(folder: Path = ROOT) -> dict[str, dict]:
+    """Layout and images of the pages of one language.
+
+    Returns their front matter, by permalink.
+    """
+    served: dict[str, dict] = {}
+    for path in pages(folder):
         rel = path.relative_to(ROOT)
         fm = front_matter(path)
         if fm.get("published") is False:
@@ -76,13 +92,15 @@ def check_pages() -> set[str]:
         if not fm.get("layout"):
             fail(f"{rel}: pas de `layout` dans l'en-tête (la page sortirait nue)")
         if fm.get("permalink"):
-            permalinks.add(fm["permalink"])
+            served[fm["permalink"]] = {**fm, "_path": str(rel)}
 
         text = path.read_text(encoding="utf-8")
-        # Direct references: {{ '/assets/...' | relative_url }}
-        for target in re.findall(r"'(/assets/[^']+)'\s*\|\s*relative_url", text):
+        # Direct references: {{ site.racine }}/assets/... (shared by every language)
+        for target in re.findall(r"\{\{\s*site\.racine\s*\}\}(/assets/[^\s\"')]+)", text):
             if not (ROOT / target.lstrip("/")).is_file():
                 fail(f"{rel}: image introuvable {target}")
+        if re.search(r"'/assets/[^']+'\s*\|\s*relative_url", text):
+            fail(f"{rel}: image en `relative_url` : écrire {{{{ site.racine }}}}/assets/… (les images sont à la racine du site, pas dans le dossier de la langue)")
         # Galleries: dossier="x" images="a.png|caption;b.png|caption"
         for call in re.findall(r"\{%-?\s*include\s+galerie\.html\s+(.*?)-?%\}", text, flags=re.S):
             params = dict(re.findall(r'(\w+)="([^"]*)"', call))
@@ -91,7 +109,84 @@ def check_pages() -> set[str]:
                 name = entry.split("|")[0].strip()
                 if name and not (ROOT / folder / name).is_file():
                     fail(f"{rel}: image de galerie introuvable {folder / name}")
-    return permalinks
+    return served
+
+
+def check_languages(langues: list[dict], poles: list[dict], french: dict[str, dict]) -> int:
+    """Settings and pages of every translated language; returns the page count."""
+    default = next(lang["code"] for lang in langues if lang.get("defaut"))
+    others = [lang for lang in langues if not lang.get("defaut")]
+    interface = yaml.safe_load((ROOT / "_data" / "interface.yml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
+    workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
+    loop = re.search(r"for code in ([a-z ]+); do", workflow)
+    built = loop.group(1).split() if loop else []
+
+    def keys(node: object, prefix: str = "") -> set[str]:
+        if not isinstance(node, dict):
+            return {prefix}
+        # `peu` is optional: only some languages have a form for 2 to 4.
+        return {k for name, value in node.items() if name != "peu" for k in keys(value, f"{prefix}.{name}")}
+
+    reference = keys(interface.get(default) or {})
+    count = 0
+    for lang in langues:
+        code = lang["code"]
+        if code not in interface:
+            fail(f"langue {code}: bloc manquant dans _data/interface.yml")
+        elif keys(interface[code]) != reference:
+            diff = sorted(reference ^ keys(interface[code]))
+            fail(f"langue {code}: _data/interface.yml n'a pas les mêmes clés que {default} : {diff}")
+
+    for lang in others:
+        code = lang["code"]
+        folder = ROOT / code
+        settings_path = ROOT / "_langues" / f"{code}.yml"
+        if not settings_path.is_file():
+            fail(f"langue {code}: _langues/{code}.yml manquant")
+        else:
+            settings = yaml.safe_load(settings_path.read_text(encoding="utf-8"))
+            if settings.get("lang") != code:
+                fail(f"_langues/{code}.yml: `lang` doit valoir {code}")
+            if settings.get("baseurl") != f"{config['baseurl']}{lang['prefixe']}":
+                fail(f"_langues/{code}.yml: `baseurl` doit valoir {config['baseurl']}{lang['prefixe']}")
+            # Every other language, and the French pages, must stay out of this build.
+            wanted = {f"{o['code']}/" for o in others if o is not lang} | {"index.md", "poles/", "projets/"}
+            missing = sorted(wanted - set(settings.get("exclude") or []))
+            if missing:
+                fail(f"_langues/{code}.yml: `exclude` doit contenir {missing}")
+        # With the slash: Jekyll excludes by prefix, `de` alone would drop the `default` layout.
+        if f"{code}/" not in (config.get("exclude") or []):
+            fail(f"_config.yml: `exclude` doit contenir {code}/ (avec la barre finale)")
+        if code not in built:
+            fail(f".github/workflows/pages.yml: {code} manque dans la boucle de construction")
+        for pole in poles:
+            if not (pole.get("noms") or {}).get(code):
+                fail(f"pôle {pole['id']}: noms.{code} manquant")
+
+        titles = {pole["id"]: pole["noms"].get(code) for pole in poles if pole.get("noms")}
+        translated = check_pages(folder)
+        count += len(translated)
+        for permalink, fm in translated.items():
+            rel = fm["_path"]
+            original = french.get(permalink)
+            if original is None:
+                fail(f"{rel}: aucune page française ne porte le permalink {permalink}")
+                continue
+            if fm.get("lang") != code:
+                fail(f"{rel}: `lang` doit valoir {code}")
+            for key in SAME_KEYS:
+                if fm.get(key) != original.get(key):
+                    fail(f"{rel}: `{key}` vaut {fm.get(key)!r}, {original.get(key)!r} dans {original['_path']}")
+            if fm.get("pole") and fm.get("parent") != titles.get(fm["pole"]):
+                fail(f"{rel}: `parent` doit être {titles.get(fm['pole'])!r}, le nom du pôle en {code}")
+            pole_page = next((pole for pole in poles if pole["page"] == permalink), None)
+            if pole_page and fm.get("title") != titles.get(pole_page["id"]):
+                fail(f"{rel}: `title` doit être {titles.get(pole_page['id'])!r} (noms.{code} du pôle)")
+        untranslated = sorted(set(french) - set(translated))
+        if untranslated:
+            print(f"note: {code}: pages non traduites, servies en français : {' '.join(untranslated)}", file=sys.stderr)
+    return count
 
 
 def main() -> int:
@@ -101,7 +196,15 @@ def main() -> int:
 
     codes = [lang["code"] for lang in langues]
     pole_ids = {pole["id"] for pole in poles}
-    permalinks = check_pages()
+    french = check_pages()
+    permalinks = set(french)
+    translated = check_languages(langues, poles, french)
+
+    # The French project pages name their pôle too: the back link reads it.
+    titles = {pole["id"]: pole["nom"] for pole in poles}
+    for fm in french.values():
+        if fm.get("parent") and fm.get("parent") != titles.get(fm.get("pole")):
+            fail(f"{fm['_path']}: `pole` doit être l'identifiant du pôle dont `parent` est le nom")
 
     for pole in poles:
         if pole["page"] not in permalinks:
@@ -149,13 +252,15 @@ def main() -> int:
 
     # A page nobody points at any more: its project left the data, the page did not.
     referenced = {projet.get("page") for projet in projets}
-    for path in sorted((ROOT / "projets").glob("*.md")):
-        fm = front_matter(path)
-        if fm.get("published") is False:
-            continue
-        if fm.get("permalink") not in referenced:
-            rel = path.relative_to(ROOT)
-            fail(f"{rel}: aucun projet ne pointe vers cette page (à supprimer : git rm {rel})")
+    folders = [ROOT] + [ROOT / lang["code"] for lang in langues if not lang.get("defaut")]
+    for folder in folders:
+        for path in sorted((folder / "projets").glob("*.md")):
+            fm = front_matter(path)
+            if fm.get("published") is False:
+                continue
+            if fm.get("permalink") not in referenced:
+                rel = path.relative_to(ROOT)
+                fail(f"{rel}: aucun projet ne pointe vers cette page (à supprimer : git rm {rel})")
 
     # A pôle with no project renders an empty table: worth saying, not fatal.
     for pole in poles:
@@ -168,8 +273,11 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    published = len(pages()) - len(leftovers)
-    print(f"OK : {len(projets)} projets, {len(poles)} pôles, {len(codes)} langue(s), {published} pages")
+    published = len(french)
+    print(
+        f"OK : {len(projets)} projets, {len(poles)} pôles, {len(codes)} langue(s), "
+        f"{published} pages en français, {translated} pages traduites"
+    )
     if leftovers:
         print(f"note: pages dépubliées à supprimer : git rm {' '.join(leftovers)}", file=sys.stderr)
     return 0

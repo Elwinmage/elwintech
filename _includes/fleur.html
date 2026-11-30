@@ -8,7 +8,8 @@ their position is worked out by the browser (CSS sin/cos) from one angle.
 Works with CSS alone; the script only lights related projects and handles the
 two-step tap on touch screens. Styles live in _sass/custom/custom.scss.
 {%- endcomment -%}
-{%- assign lang = page.lang | default: site.lang -%}
+{%- include langue.html -%}
+{%- assign urls = site.html_pages | map: "url" -%}
 {%- assign petales = "" | split: "" -%}
 {%- for p in site.data.projets -%}
   {%- if p.poles contains include.pole and p.icone -%}
@@ -16,19 +17,18 @@ two-step tap on touch screens. Styles live in _sass/custom/custom.scss.
   {%- endif -%}
 {%- endfor -%}
 {%- assign n = petales | size -%}
-<nav class="eco-flower" aria-label="Projets {{ include.titre }}" data-open="Ouvrir le projet" data-hint="{{ include.texte | escape }}">
+<nav class="eco-flower" aria-label="{{ i18n.fleur_label }} {{ include.titre }}" data-open="{{ i18n.fleur_ouvrir | escape }}" data-hint="{{ include.texte | escape }}">
   <div class="eco-center">
     <strong>{{ include.titre }}</strong>
     <span>{{ include.texte }}</span>
   </div>
   {%- for p in petales -%}
     {%- assign angle = forloop.index0 | times: 360.0 | divided_by: n | round: 2 -%}
-    {%- assign lien = "https://github.com/Elwinmage/" | append: p.depot -%}
-    {%- if p.page -%}{%- assign lien = p.page | relative_url -%}{%- endif -%}
+    {%- include lien-projet.html p=p -%}
   <a class="eco-petal eco-{{ p.famille | default: 'integration' }}" href="{{ lien }}" data-repo="{{ p.slug }}" data-links="{{ p.liens | join: ' ' }}" style="--a:{{ angle }}deg">
-    <img src="{{ '/assets/icones/' | append: p.icone | relative_url }}" width="192" height="192" alt="" loading="lazy">
-    <span class="eco-name">{{ p.etiquette | default: p.nom }}</span>
-    <span class="eco-text"><strong>{{ p.depot | default: p.slug }}</strong><span>{{ p.resume[lang] }}</span></span>
+    <img src="{{ site.racine }}/assets/icones/{{ p.icone }}" width="192" height="192" alt="" loading="lazy">
+    <span class="eco-name">{{ p.etiquettes[lang] | default: p.etiquette | default: p.noms[lang] | default: p.nom }}</span>
+    <span class="eco-text"><strong>{{ p.depot | default: p.slug }}</strong><span>{{ p.resume[lang] | default: p.resume.fr }}</span></span>
   </a>
   {%- endfor -%}
 </nav>

@@ -2,6 +2,7 @@
 title: Les catalogues
 layout: default
 parent: Catalogues partagés
+pole: catalogues
 nav_order: 1
 permalink: /projets/catalogues/
 lang: fr

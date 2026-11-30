@@ -2,6 +2,7 @@
 title: Pool Cover
 layout: default
 parent: Eau extérieure
+pole: eau
 nav_order: 1
 permalink: /projets/pool-cover/
 lang: fr

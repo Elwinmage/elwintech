@@ -2,6 +2,7 @@
 title: Window Airing
 layout: default
 parent: Maison
+pole: maison
 nav_order: 2
 permalink: /projets/window-airing/
 lang: fr
@@ -71,7 +72,7 @@ fenêtre à refermer clignote en rouge, sous un pictogramme de fenêtre ouverte 
 un nuage de pluie pour une fenêtre ouverte sous la pluie. Un clic sur le
 pictogramme ouvre le capteur de la pièce, avec ses raisons et ses températures.
 
-<img class="et-capture" src="{{ '/assets/images/house-view/anim-aeration.webp' | relative_url }}" alt="Dans la vue 3D de la maison, une fenêtre restée ouverte clignote en rouge sous un pictogramme" width="440">
+<img class="et-capture" src="{{ site.racine }}/assets/images/house-view/anim-aeration.webp" alt="Dans la vue 3D de la maison, une fenêtre restée ouverte clignote en rouge sous un pictogramme" width="440">
 
 Ces alertes ne sont pas comptées avec les alarmes de la maison : une fenêtre à
 refermer n'est ni une fuite ni de la fumée.

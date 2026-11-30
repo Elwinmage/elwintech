@@ -6,38 +6,38 @@ Emitted as HTML rather than a markdown table: cells hold icons, links and
 badges, and the theme styles a bare <table> the same way either way.
 A project listed in several pôles shows up in each of them.
 {%- endcomment -%}
-{%- assign lang = page.lang | default: site.lang -%}
+{%- include langue.html -%}
+{%- assign urls = site.html_pages | map: "url" -%}
+{%- assign reeftank = "reeftank/" | append: langue.reeftank -%}
 <div class="table-wrapper">
 <table class="et-projets">
   <thead>
-    <tr><th colspan="2">Projet</th><th>État</th><th>Rôle</th></tr>
+    <tr><th colspan="2">{{ i18n.col_projet }}</th><th>{{ i18n.col_etat }}</th><th>{{ i18n.col_role }}</th></tr>
   </thead>
   <tbody>
   {%- for p in site.data.projets -%}
     {%- unless p.poles contains include.pole -%}{%- continue -%}{%- endunless -%}
-    {%- assign depot_url = "" -%}
-    {%- if p.depot -%}{%- assign depot_url = "https://github.com/Elwinmage/" | append: p.depot -%}{%- endif -%}
-    {%- assign lien = depot_url -%}
-    {%- if p.page -%}{%- assign lien = p.page | relative_url -%}{%- endif -%}
+    {%- include lien-projet.html p=p -%}
+    {%- assign nom = p.noms[lang] | default: p.nom -%}
     <tr>
       <td class="et-col-icone">
         {%- if p.icone -%}
-        <img src="{{ '/assets/icones/' | append: p.icone | relative_url }}" width="44" height="44" alt="" loading="lazy">
+        <img src="{{ site.racine }}/assets/icones/{{ p.icone }}" width="44" height="44" alt="" loading="lazy">
         {%- else -%}
         <span class="et-sans-icone" aria-hidden="true"></span>
         {%- endif -%}
       </td>
       <td>
-        {% if lien != "" %}<a href="{{ lien }}"><strong>{{ p.nom }}</strong></a>{% else %}<strong>{{ p.nom }}</strong>{% endif %}
+        {% if lien != "" %}<a href="{{ lien }}"><strong>{{ nom }}</strong></a>{% else %}<strong>{{ nom }}</strong>{% endif %}
         {%- if p.depot %}<br><a class="et-depot" href="{{ depot_url }}"><code>{{ p.depot }}</code></a>{% endif -%}
       </td>
       <td class="et-col-statut">
         {% include statut.html statut=p.statut %}
-        {%- if p.magasin %}<br><span class="et-magasin" title="Présent dans le catalogue du Marketplace Home Assistant">Marketplace</span>{% endif -%}
+        {%- if p.magasin %}<br><span class="et-magasin" title="{{ i18n.marketplace_aide | escape }}">Marketplace</span>{% endif -%}
       </td>
       <td>
-        {{ p.resume[lang] }}
-        {%- if p.externe %} <a class="et-doc" href="{{ p.externe }}">Documentation&nbsp;↗</a>{% endif -%}
+        {{ p.resume[lang] | default: p.resume.fr }}
+        {%- if p.externe %} <a class="et-doc" href="{{ p.externe | replace: 'reeftank/fr.html', reeftank }}">{{ i18n.documentation }}&nbsp;↗</a>{% endif -%}
       </td>
     </tr>
   {%- endfor -%}

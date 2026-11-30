@@ -1,0 +1,41 @@
+# Português build, on top of _config.yml:
+#   bundle exec jekyll build --config _config.yml,_langues/pt.yml --destination _site/pt
+lang: pt
+baseurl: "/elwintech/pt"
+description: Os meus projetos Home Assistant para o aquário, a casa, a água exterior e a manutenção.
+
+back_to_top_text: "Voltar ao topo"
+gh_edit_link_text: "Editar esta página no GitHub"
+footer_content: >-
+  Projetos open source de Elwinmage.
+  Documentação publicada sob a licença CC BY-SA 4.0, código sob a licença de cada repositório.
+
+nav_external_links:
+  - title: Site ReefTech (aquário)
+    url: https://elwinmage.github.io/reeftank/pt.html
+    hide_icon: false
+
+# The French pages and the other languages stay out of this build; images are
+# read from the root of the site, so they are not copied once per language.
+exclude:
+  # Folders end with a slash: Jekyll excludes by prefix, and a bare `de` would
+  # also throw away the `default` layout.
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/
+  - .bundle
+  - scripts/
+  - README.md
+  - index.md
+  - 404.html
+  - poles/
+  - projets/
+  - assets/images/
+  - assets/icones/
+  - en/
+  - es/
+  - de/
+  - pl/
+  - it/
+  - nl/

@@ -1,0 +1,19 @@
+{%- comment -%}
+Language menu in the top bar of every page (see selecteur-langue.html for how
+the links are built).
+{%- endcomment -%}
+{%- include langue.html -%}
+{%- if site.data.langues.size > 1 -%}
+<details class="et-menu-langues">
+  <summary aria-label="{{ i18n.langue }}"><span aria-hidden="true">🌐</span> {{ langue.nom | default: lang }}</summary>
+  <ul>
+  {%- for l in site.data.langues -%}
+    {%- if l.code == lang -%}
+    <li><span aria-current="true">{{ l.nom }}</span></li>
+    {%- else -%}
+    <li><a href="{{ site.racine }}{{ l.prefixe }}{{ adresse }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.nom }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+  </ul>
+</details>
+{%- endif -%}

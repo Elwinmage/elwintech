@@ -1,0 +1,158 @@
+# Interface strings, one block per language of _data/langues.yml.
+# Read by the includes as `site.data.interface[lang]`; every block carries the
+# same keys (scripts/check_projets.py checks it).
+#
+#   %s in `construit_avec` is the link to the theme, in `rechercher` the site title.
+#   `projets.peu` is only for languages with a separate form for 2 to 4 (Polish).
+
+fr:
+  langue: Langue
+  accueil: Accueil
+  col_projet: Projet
+  col_etat: État
+  col_role: Rôle
+  statuts:
+    publie: { nom: "publié", aide: "Utilisé tous les jours et versionné" }
+    en-cours: { nom: "en développement", aide: "Le code existe, pas encore en service" }
+    idee: { nom: "à l'étude", aide: "Le besoin est posé, pas encore de code" }
+  marketplace_aide: "Présent dans le catalogue du Marketplace Home Assistant"
+  documentation: Documentation
+  projets: { un: projet, plusieurs: projets }
+  fleur_label: Projets
+  fleur_ouvrir: "Ouvrir le projet"
+  dans_ce_pole: "Dans ce pôle"
+  construit_avec: "Site construit avec %s, un thème de documentation pour Jekyll."
+  rechercher: "Rechercher dans %s"
+
+en:
+  langue: Language
+  accueil: Home
+  col_projet: Project
+  col_etat: Status
+  col_role: Role
+  statuts:
+    publie: { nom: "published", aide: "Used every day and versioned" }
+    en-cours: { nom: "in development", aide: "The code exists, not in service yet" }
+    idee: { nom: "under study", aide: "The need is stated, no code yet" }
+  marketplace_aide: "Listed in the Home Assistant Marketplace catalog"
+  documentation: Documentation
+  projets: { un: project, plusieurs: projects }
+  fleur_label: Projects
+  fleur_ouvrir: "Open the project"
+  dans_ce_pole: "In this section"
+  construit_avec: "Site built with %s, a documentation theme for Jekyll."
+  rechercher: "Search %s"
+
+es:
+  langue: Idioma
+  accueil: Inicio
+  col_projet: Proyecto
+  col_etat: Estado
+  col_role: Función
+  statuts:
+    publie: { nom: "publicado", aide: "En uso a diario y versionado" }
+    en-cours: { nom: "en desarrollo", aide: "El código existe, pero aún no está en servicio" }
+    idee: { nom: "en estudio", aide: "La necesidad está definida, aún sin código" }
+  marketplace_aide: "Incluido en el catálogo del Marketplace de Home Assistant"
+  documentation: Documentación
+  projets: { un: proyecto, plusieurs: proyectos }
+  fleur_label: Proyectos
+  fleur_ouvrir: "Abrir el proyecto"
+  dans_ce_pole: "En esta sección"
+  construit_avec: "Sitio creado con %s, un tema de documentación para Jekyll."
+  rechercher: "Buscar en %s"
+
+de:
+  langue: Sprache
+  accueil: Startseite
+  col_projet: Projekt
+  col_etat: Status
+  col_role: Rolle
+  statuts:
+    publie: { nom: "veröffentlicht", aide: "Täglich im Einsatz und versioniert" }
+    en-cours: { nom: "in Entwicklung", aide: "Der Code existiert, ist aber noch nicht im Einsatz" }
+    idee: { nom: "in Planung", aide: "Der Bedarf steht fest, noch kein Code" }
+  marketplace_aide: "Im Katalog des Home Assistant Marketplace enthalten"
+  documentation: Dokumentation
+  projets: { un: Projekt, plusieurs: Projekte }
+  fleur_label: Projekte
+  fleur_ouvrir: "Projekt öffnen"
+  dans_ce_pole: "In diesem Bereich"
+  construit_avec: "Website erstellt mit %s, einem Dokumentations-Theme für Jekyll."
+  rechercher: "%s durchsuchen"
+
+pl:
+  langue: Język
+  accueil: Strona główna
+  col_projet: Projekt
+  col_etat: Stan
+  col_role: Rola
+  statuts:
+    publie: { nom: "opublikowany", aide: "Używany codziennie i wersjonowany" }
+    en-cours: { nom: "w rozwoju", aide: "Kod istnieje, ale nie jest jeszcze w użyciu" }
+    idee: { nom: "w analizie", aide: "Potrzeba jest określona, kodu jeszcze nie ma" }
+  marketplace_aide: "Dostępny w katalogu Marketplace Home Assistant"
+  documentation: Dokumentacja
+  projets: { un: projekt, peu: projekty, plusieurs: projektów }
+  fleur_label: Projekty
+  fleur_ouvrir: "Otwórz projekt"
+  dans_ce_pole: "W tym dziale"
+  construit_avec: "Strona zbudowana z użyciem %s, motywu dokumentacji dla Jekylla."
+  rechercher: "Szukaj w %s"
+
+pt:
+  langue: Idioma
+  accueil: Início
+  col_projet: Projeto
+  col_etat: Estado
+  col_role: Função
+  statuts:
+    publie: { nom: "publicado", aide: "Usado todos os dias e versionado" }
+    en-cours: { nom: "em desenvolvimento", aide: "O código existe, mas ainda não está em serviço" }
+    idee: { nom: "em estudo", aide: "A necessidade está definida, ainda sem código" }
+  marketplace_aide: "Presente no catálogo do Marketplace do Home Assistant"
+  documentation: Documentação
+  projets: { un: projeto, plusieurs: projetos }
+  fleur_label: Projetos
+  fleur_ouvrir: "Abrir o projeto"
+  dans_ce_pole: "Nesta secção"
+  construit_avec: "Site construído com %s, um tema de documentação para Jekyll."
+  rechercher: "Pesquisar em %s"
+
+it:
+  langue: Lingua
+  accueil: Home
+  col_projet: Progetto
+  col_etat: Stato
+  col_role: Ruolo
+  statuts:
+    publie: { nom: "pubblicato", aide: "Usato ogni giorno e versionato" }
+    en-cours: { nom: "in sviluppo", aide: "Il codice esiste, ma non è ancora in servizio" }
+    idee: { nom: "allo studio", aide: "L'esigenza è definita, ancora nessun codice" }
+  marketplace_aide: "Presente nel catalogo del Marketplace di Home Assistant"
+  documentation: Documentazione
+  projets: { un: progetto, plusieurs: progetti }
+  fleur_label: Progetti
+  fleur_ouvrir: "Apri il progetto"
+  dans_ce_pole: "In questa sezione"
+  construit_avec: "Sito realizzato con %s, un tema di documentazione per Jekyll."
+  rechercher: "Cerca in %s"
+
+nl:
+  langue: Taal
+  accueil: Start
+  col_projet: Project
+  col_etat: Status
+  col_role: Rol
+  statuts:
+    publie: { nom: "gepubliceerd", aide: "Dagelijks in gebruik en met versiebeheer" }
+    en-cours: { nom: "in ontwikkeling", aide: "De code bestaat, maar is nog niet in gebruik" }
+    idee: { nom: "in onderzoek", aide: "De behoefte is bepaald, nog geen code" }
+  marketplace_aide: "Opgenomen in de catalogus van de Home Assistant Marketplace"
+  documentation: Documentatie
+  projets: { un: project, plusieurs: projecten }
+  fleur_label: Projecten
+  fleur_ouvrir: "Project openen"
+  dans_ce_pole: "In dit onderdeel"
+  construit_avec: "Site gebouwd met %s, een documentatiethema voor Jekyll."
+  rechercher: "Zoeken in %s"

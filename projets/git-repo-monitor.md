@@ -2,6 +2,7 @@
 title: Git Repo Monitor
 layout: default
 parent: Infrastructure
+pole: infrastructure
 nav_order: 3
 permalink: /projets/git-repo-monitor/
 lang: fr
@@ -17,7 +18,7 @@ L'état de tous ses dépôts git, sur un tableau de bord.
 
 `ha-git-repo-monitor` · [dépôt GitHub](https://github.com/Elwinmage/ha-git-repo-monitor)
 
-<img class="et-capture" src="{{ '/assets/images/git-repo-monitor/carte.png' | relative_url }}" alt="La carte Git Repo Monitor : un dépôt déplié avec ses workflows, sa dernière release et ses pull requests" width="560">
+<img class="et-capture" src="{{ site.racine }}/assets/images/git-repo-monitor/carte.png" alt="La carte Git Repo Monitor : un dépôt déplié avec ses workflows, sa dernière release et ses pull requests" width="560">
 
 ## Pourquoi
 

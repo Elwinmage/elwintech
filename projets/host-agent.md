@@ -2,6 +2,7 @@
 title: Host Agent
 layout: default
 parent: Infrastructure
+pole: infrastructure
 nav_order: 1
 permalink: /projets/host-agent/
 lang: fr
@@ -17,7 +18,7 @@ L'état des serveurs Linux et de leurs sauvegardes, dans Home Assistant.
 
 `ha-host-agent` · domaine `host_agent` · [dépôt GitHub](https://github.com/Elwinmage/ha-host-agent)
 
-<img class="et-capture" src="{{ '/assets/images/captures/host-agent.png' | relative_url }}" alt="La carte Host Agent : disques, systèmes de fichiers, sauvegardes et santé d'un serveur" width="560">
+<img class="et-capture" src="{{ site.racine }}/assets/images/captures/host-agent.png" alt="La carte Host Agent : disques, systèmes de fichiers, sauvegardes et santé d'un serveur" width="560">
 
 Carte réelle, données de démonstration.
 {: .et-note-capture }

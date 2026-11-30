@@ -17,7 +17,7 @@ font tourner le reste. Chaque projet s'installe seul ; ils sont conçus pour
 fonctionner ensemble.
 {: .fs-5 .fw-300 }
 
-<img class="et-vitrine" src="{{ '/assets/images/house-view/vitrine.jpg' | relative_url }}" alt="Une maison et son terrain en vue 3D dans Home Assistant">
+<img class="et-vitrine" src="{{ site.racine }}/assets/images/house-view/vitrine.jpg" alt="Une maison et son terrain en vue 3D dans Home Assistant">
 
 [Parcourir les pôles](#les-poles){: .btn .btn-primary .mr-2 }
 [Voir sur GitHub](https://github.com/Elwinmage){: .btn }

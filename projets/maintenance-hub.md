@@ -2,6 +2,7 @@
 title: Maintenance Hub
 layout: default
 parent: Entretien
+pole: entretien
 nav_order: 1
 permalink: /projets/maintenance-hub/
 lang: fr
@@ -17,7 +18,7 @@ Les tâches d'entretien de la maison, par lieu et par équipement.
 
 `ha-maintenance-hub` · domaine `maintenance_hub` · [dépôt GitHub](https://github.com/Elwinmage/ha-maintenance-hub)
 
-<img class="et-capture" src="{{ '/assets/images/captures/maintenance-hub.png' | relative_url }}" alt="La carte Maintenance Hub : les tâches groupées par équipement, avec leur échéance" width="560">
+<img class="et-capture" src="{{ site.racine }}/assets/images/captures/maintenance-hub.png" alt="La carte Maintenance Hub : les tâches groupées par équipement, avec leur échéance" width="560">
 
 Carte réelle, données de démonstration.
 {: .et-note-capture }

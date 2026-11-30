@@ -1,7 +1,7 @@
 {%- comment -%}
 The home page grid: one card per pôle, from _data/poles.yml.
 {%- endcomment -%}
-{%- assign lang = page.lang | default: site.lang -%}
+{%- include langue.html -%}
 {%- assign poles = site.data.poles | sort: "ordre" -%}
 <div class="et-grille">
 {%- for pole in poles -%}
@@ -9,19 +9,30 @@ The home page grid: one card per pôle, from _data/poles.yml.
   {%- for p in site.data.projets -%}
     {%- if p.poles contains pole.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
   {%- endfor -%}
+  {%- comment -%} "3 projets": one form, several, and a third one for 2 to 4 where the language has it. {%- endcomment -%}
+  {%- assign mot = i18n.projets.plusieurs -%}
+  {%- if n == 1 -%}
+    {%- assign mot = i18n.projets.un -%}
+  {%- elsif i18n.projets.peu -%}
+    {%- assign unites = n | modulo: 10 -%}
+    {%- assign dizaines = n | modulo: 100 -%}
+    {%- if unites >= 2 and unites <= 4 -%}
+      {%- unless dizaines >= 12 and dizaines <= 14 -%}{%- assign mot = i18n.projets.peu -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
   <a class="et-carte" href="{{ pole.page | relative_url }}">
     <span class="et-carte-icone" aria-hidden="true">{{ pole.icone }}</span>
-    <span class="et-carte-titre">{{ pole.nom }}{% if pole.marque %} <em>{{ pole.marque }}</em>{% endif %}</span>
-    <span class="et-carte-texte">{{ pole.resume[lang] }}</span>
+    <span class="et-carte-titre">{{ pole.noms[lang] | default: pole.nom }}{% if pole.marque %} <em>{{ pole.marque }}</em>{% endif %}</span>
+    <span class="et-carte-texte">{{ pole.resume[lang] | default: pole.resume.fr }}</span>
     <span class="et-carte-pied">
       {%- assign vus = 0 -%}
       {%- for p in site.data.projets -%}
         {%- if p.poles contains pole.id and p.icone and vus < 6 -%}
-          <img src="{{ '/assets/icones/' | append: p.icone | relative_url }}" width="22" height="22" alt="" loading="lazy">
+          <img src="{{ site.racine }}/assets/icones/{{ p.icone }}" width="22" height="22" alt="" loading="lazy">
           {%- assign vus = vus | plus: 1 -%}
         {%- endif -%}
       {%- endfor -%}
-      <span>{{ n }} projet{% if n > 1 %}s{% endif %}</span>
+      <span>{{ n }} {{ mot }}</span>
     </span>
   </a>
 {%- endfor -%}

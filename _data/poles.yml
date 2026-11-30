@@ -1,58 +1,168 @@
 # The site's top-level sections. `ordre` drives both the home page and the
 # sidebar (it must match the nav_order of the matching page in poles/).
+#
+#   nom     name in the default language (French)
+#   noms    name in the other languages: it must be the `title` of the pôle
+#           page of that language, and the `parent` of its project pages
+#   resume  one sentence per language
 - id: aquarium
   nom: Aquarium récifal
+  noms:
+    en: Reef aquarium
+    es: Acuario de arrecife
+    de: Riffaquarium
+    pl: Akwarium rafowe
+    pt: Aquário de recife
+    it: Acquario di barriera
+    nl: Rifaquarium
   marque: ReefTech
   icone: "🐠"
   ordre: 10
   page: /poles/aquarium/
   resume:
     fr: "Pilotage et entretien d'un aquarium récifal : Red Sea ReefBeat, Aqua Medic, VSON, suivi des paramètres et du vivant."
+    en: "Running and maintaining a reef aquarium: Red Sea ReefBeat, Aqua Medic, VSON, water parameters and livestock tracking."
+    es: "Control y mantenimiento de un acuario de arrecife: Red Sea ReefBeat, Aqua Medic, VSON, seguimiento de los parámetros y de los seres vivos."
+    de: "Steuerung und Pflege eines Riffaquariums: Red Sea ReefBeat, Aqua Medic, VSON, Überwachung der Wasserwerte und des Besatzes."
+    pl: "Sterowanie akwarium rafowym i jego obsługa: Red Sea ReefBeat, Aqua Medic, VSON, śledzenie parametrów wody i obsady."
+    pt: "Controlo e manutenção de um aquário de recife: Red Sea ReefBeat, Aqua Medic, VSON, acompanhamento dos parâmetros e dos seres vivos."
+    it: "Gestione e manutenzione di un acquario di barriera: Red Sea ReefBeat, Aqua Medic, VSON, monitoraggio dei parametri e degli organismi."
+    nl: "Besturing en onderhoud van een rifaquarium: Red Sea ReefBeat, Aqua Medic, VSON, opvolging van de waterwaarden en de bewoners."
 
 - id: maison
   nom: Maison
+  noms:
+    en: House
+    es: Casa
+    de: Haus
+    pl: Dom
+    pt: Casa
+    it: Casa
+    nl: Huis
   icone: "🏠"
   ordre: 20
   page: /poles/maison/
   resume:
     fr: "La maison elle-même : vue 3D dynamique du bâtiment et du terrain, et surveillance de l'aération pièce par pièce."
+    en: "The house itself: a live 3D view of the building and its grounds, and room-by-room airing monitoring."
+    es: "La propia casa: vista 3D dinámica del edificio y del terreno, y vigilancia de la ventilación habitación por habitación."
+    de: "Das Haus selbst: dynamische 3D-Ansicht von Gebäude und Grundstück sowie Lüftungsüberwachung Raum für Raum."
+    pl: "Sam dom: dynamiczny widok 3D budynku i działki oraz nadzór nad wietrzeniem pomieszczenie po pomieszczeniu."
+    pt: "A própria casa: vista 3D dinâmica do edifício e do terreno, e vigilância do arejamento divisão a divisão."
+    it: "La casa stessa: vista 3D dinamica dell'edificio e del terreno, e controllo dell'aerazione stanza per stanza."
+    nl: "Het huis zelf: een dynamische 3D-weergave van het gebouw en het terrein, en bewaking van het luchten per kamer."
 
 - id: eau
   nom: Eau extérieure
+  noms:
+    en: Outdoor water
+    es: Agua exterior
+    de: Wasser im Außenbereich
+    pl: Woda na zewnątrz
+    pt: Água exterior
+    it: Acqua esterna
+    nl: Water buiten
   icone: "💧"
   ordre: 30
   page: /poles/eau/
   resume:
-    fr: "Piscine et puits : couverture du bassin vue par la caméra, pompe et pression du puits, mesure de l'eau."
+    fr: "Piscine et puits : couverture du bassin vue par la caméra, traitement de l'eau et pompe à chaleur en RS-485, pompe et pression du puits."
+    en: "Pool and well: pool cover seen by the camera, water treatment and heat pump over RS-485, well pump and pressure."
+    es: "Piscina y pozo: cubierta de la piscina vista por la cámara, tratamiento del agua y bomba de calor por RS-485, bomba y presión del pozo."
+    de: "Pool und Brunnen: Poolabdeckung per Kamera erkannt, Wasseraufbereitung und Wärmepumpe über RS-485, Pumpe und Druck des Brunnens."
+    pl: "Basen i studnia: przykrycie basenu widziane przez kamerę, uzdatnianie wody i pompa ciepła przez RS-485, pompa i ciśnienie studni."
+    pt: "Piscina e poço: cobertura da piscina vista pela câmara, tratamento da água e bomba de calor por RS-485, bomba e pressão do poço."
+    it: "Piscina e pozzo: copertura della vasca vista dalla telecamera, trattamento dell'acqua e pompa di calore in RS-485, pompa e pressione del pozzo."
+    nl: "Zwembad en put: zwembadafdekking gezien door de camera, waterbehandeling en warmtepomp via RS-485, pomp en druk van de put."
 
 - id: entretien
   nom: Entretien
+  noms:
+    en: Maintenance
+    es: Mantenimiento
+    de: Wartung
+    pl: Konserwacja
+    pt: Manutenção
+    it: Manutenzione
+    nl: Onderhoud
   icone: "🧰"
   ordre: 40
   page: /poles/entretien/
   resume:
     fr: "Les tâches récurrentes de la maison, au-delà de l'aquarium : climatisation, chauffage, filtration, par lieu et par équipement."
+    en: "The recurring chores of the house, beyond the aquarium: air conditioning, heating, filtration, by place and by piece of equipment."
+    es: "Las tareas recurrentes de la casa, más allá del acuario: climatización, calefacción, filtración, por lugar y por equipo."
+    de: "Die wiederkehrenden Aufgaben im Haus, über das Aquarium hinaus: Klimaanlage, Heizung, Filterung, nach Ort und nach Gerät."
+    pl: "Powtarzające się zadania w domu, nie tylko przy akwarium: klimatyzacja, ogrzewanie, filtracja, według miejsca i urządzenia."
+    pt: "As tarefas recorrentes da casa, para além do aquário: climatização, aquecimento, filtração, por local e por equipamento."
+    it: "Le attività ricorrenti della casa, oltre l'acquario: climatizzazione, riscaldamento, filtrazione, per luogo e per apparecchio."
+    nl: "De terugkerende klussen in huis, ook buiten het aquarium: airco, verwarming, filtratie, per plaats en per toestel."
 
 - id: infrastructure
   nom: Infrastructure
+  noms:
+    en: Infrastructure
+    es: Infraestructura
+    de: Infrastruktur
+    pl: Infrastruktura
+    pt: Infraestrutura
+    it: Infrastruttura
+    nl: Infrastructuur
   icone: "🖧"
   ordre: 50
   page: /poles/infrastructure/
   resume:
     fr: "Ce qui fait tourner le reste : serveurs et sauvegardes, accès VPN, état des dépôts git."
+    en: "What keeps the rest running: servers and backups, VPN access, state of the git repositories."
+    es: "Lo que hace funcionar el resto: servidores y copias de seguridad, acceso VPN, estado de los repositorios git."
+    de: "Was den Rest am Laufen hält: Server und Backups, VPN-Zugang, Zustand der Git-Repositorys."
+    pl: "To, co utrzymuje resztę przy życiu: serwery i kopie zapasowe, dostęp VPN, stan repozytoriów git."
+    pt: "O que faz funcionar o resto: servidores e cópias de segurança, acesso VPN, estado dos repositórios git."
+    it: "Ciò che fa funzionare il resto: server e backup, accesso VPN, stato dei repository git."
+    nl: "Wat de rest draaiende houdt: servers en back-ups, VPN-toegang, toestand van de git-repository's."
 
 - id: catalogues
   nom: Catalogues partagés
+  noms:
+    en: Shared catalogs
+    es: Catálogos compartidos
+    de: Gemeinsame Kataloge
+    pl: Wspólne katalogi
+    pt: Catálogos partilhados
+    it: Cataloghi condivisi
+    nl: Gedeelde catalogi
   icone: "📚"
   ordre: 60
   page: /poles/catalogues/
   resume:
     fr: "Les données que plusieurs intégrations se partagent : équipements, espèces, arbres et objets, et l'éditeur qui permet d'y contribuer."
+    en: "The data several integrations share: equipment, species, trees and objects, and the editor used to contribute to them."
+    es: "Los datos que comparten varias integraciones: equipos, especies, árboles y objetos, y el editor que permite contribuir."
+    de: "Die Daten, die sich mehrere Integrationen teilen: Geräte, Arten, Bäume und Objekte, und der Editor, mit dem man dazu beitragen kann."
+    pl: "Dane współdzielone przez kilka integracji: sprzęt, gatunki, drzewa i obiekty oraz edytor, który pozwala je uzupełniać."
+    pt: "Os dados que várias integrações partilham: equipamentos, espécies, árvores e objetos, e o editor que permite contribuir."
+    it: "I dati che più integrazioni condividono: apparecchi, specie, alberi e oggetti, e l'editor che permette di contribuire."
+    nl: "De gegevens die meerdere integraties delen: apparatuur, soorten, bomen en objecten, en de editor waarmee je eraan kunt bijdragen."
 
 - id: materiel
   nom: Matériel et appareils
+  noms:
+    en: Hardware and devices
+    es: Hardware y aparatos
+    de: Hardware und Geräte
+    pl: Sprzęt i urządzenia
+    pt: Hardware e aparelhos
+    it: Hardware e apparecchi
+    nl: Hardware en apparaten
   icone: "🔧"
   ordre: 70
   page: /poles/materiel/
   resume:
     fr: "Cartes électroniques, ponts matériels et appareils du commerce rendus locaux : relais, Modbus, mesures, firmware remplacé."
+    en: "Circuit boards, hardware bridges and off-the-shelf devices made local: relays, Modbus, measurements, replaced firmware."
+    es: "Placas electrónicas, puentes de hardware y aparatos comerciales convertidos en locales: relés, Modbus, medidas, firmware sustituido."
+    de: "Platinen, Hardware-Brücken und handelsübliche Geräte, die lokal gemacht wurden: Relais, Modbus, Messungen, ersetzte Firmware."
+    pl: "Płytki elektroniczne, mostki sprzętowe i urządzenia ze sklepu przerobione na lokalne: przekaźniki, Modbus, pomiary, wymienione oprogramowanie."
+    pt: "Placas eletrónicas, pontes de hardware e aparelhos comerciais tornados locais: relés, Modbus, medições, firmware substituído."
+    it: "Schede elettroniche, bridge hardware e apparecchi commerciali resi locali: relè, Modbus, misure, firmware sostituito."
+    nl: "Printplaten, hardwarebruggen en apparaten uit de winkel die lokaal zijn gemaakt: relais, Modbus, metingen, vervangen firmware."

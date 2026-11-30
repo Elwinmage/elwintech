@@ -23,7 +23,7 @@ et étendu au reste de la maison : une hiérarchie *lieu > équipement > tâche*
 des fréquences qui peuvent être saisonnières, et un rappel quand l'échéance
 passe.
 
-<img class="et-capture" src="{{ '/assets/images/captures/maintenance-hub.png' | relative_url }}" alt="La carte Maintenance Hub : les tâches groupées par équipement, avec leur échéance" width="560">
+<img class="et-capture" src="{{ site.racine }}/assets/images/captures/maintenance-hub.png" alt="La carte Maintenance Hub : les tâches groupées par équipement, avec leur échéance" width="560">
 
 Carte réelle, données de démonstration.
 {: .et-note-capture }

@@ -2,6 +2,7 @@
 title: House View
 layout: default
 parent: Maison
+pole: maison
 nav_order: 1
 permalink: /projets/house-view/
 lang: fr
@@ -18,7 +19,7 @@ Home Assistant.
 
 `ha-house-view-component` · [dépôt GitHub](https://github.com/Elwinmage/ha-house-view-component) · présent dans le Marketplace
 
-<img class="et-vitrine" src="{{ '/assets/images/house-view/vitrine.jpg' | relative_url }}" alt="Une maison et son terrain en vue 3D : terrasse, piscine, bassin, clôtures et arrosage en cours">
+<img class="et-vitrine" src="{{ site.racine }}/assets/images/house-view/vitrine.jpg" alt="Une maison et son terrain en vue 3D : terrasse, piscine, bassin, clôtures et arrosage en cours">
 
 <details open markdown="block">
   <summary>Sur cette page</summary>
@@ -76,7 +77,7 @@ Quatre entrées possibles, aucune n'est obligatoire :
 | IFC | Export d'un logiciel de modélisation du bâtiment |
 | SVG | Un plan vectoriel, ou les pièces relevées par un aspirateur robot |
 
-<img class="et-capture" src="{{ '/assets/images/house-view/plan-simple.jpg' | relative_url }}" alt="L'éditeur de plan simple : des pièces rectangulaires dessinées dans la carte" width="640">
+<img class="et-capture" src="{{ site.racine }}/assets/images/house-view/plan-simple.jpg" alt="L'éditeur de plan simple : des pièces rectangulaires dessinées dans la carte" width="640">
 
 ## Performances
 

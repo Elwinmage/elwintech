@@ -228,6 +228,7 @@ table.et-projets {
 
 .et-langues {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
   margin-bottom: 1rem;
 
@@ -240,6 +241,54 @@ table.et-projets {
   }
 
   .et-langue-active { border-color: $link-color; color: $link-color; }
+}
+
+// Language menu of the top bar (header_custom.html): a <details> that drops a
+// list under its summary.
+.et-menu-langues {
+  position: relative;
+  align-self: center;
+  margin: 0 0.75rem;
+  font-size: 0.75rem;
+
+  summary {
+    padding: 0.3rem 0.6rem;
+    border: 1px solid $border-color;
+    border-radius: 0.3rem;
+    white-space: nowrap;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker { display: none; }
+    &::after { content: " ▾"; }
+  }
+
+  ul {
+    position: absolute;
+    right: 0;
+    z-index: 110;
+    min-width: 9rem;
+    margin: 0.25rem 0 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    background: $body-background-color;
+    border: 1px solid $border-color;
+    border-radius: 0.3rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  li { margin: 0; }
+
+  li a,
+  li span {
+    display: block;
+    padding: 0.3rem 0.8rem;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  li span { color: $link-color; font-weight: 600; }
+  li a:hover { background: $sidebar-color; }
 }
 
 // --- Project flower ---------------------------------------------------------

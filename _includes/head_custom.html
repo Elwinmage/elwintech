@@ -1,4 +1,9 @@
-<link rel="icon" href="{{ '/assets/images/favicon.png' | relative_url }}" />
+<link rel="icon" href="{{ site.racine }}/assets/images/favicon.png" />
 <meta name="author" content="Elwinmage" />
-{%- assign lang = page.lang | default: site.lang %}
+{%- include langue.html %}
 <meta property="og:locale" content="{{ lang }}" />
+{%- unless page.url == "/404.html" -%}
+{%- for l in site.data.langues %}
+<link rel="alternate" hreflang="{{ l.code }}" href="{{ site.url }}{{ site.racine }}{{ l.prefixe }}{{ page.url }}" />
+{%- endfor %}
+{%- endunless %}

@@ -34,8 +34,14 @@ jobs:
       - uses: actions/configure-pages@v5
       # No --baseurl here: _config.yml already carries "/elwintech", and the
       # local preview has to agree with what is published.
+      # French at the root, then one build per translated language into its own
+      # folder (same list as _data/langues.yml; scripts/check_projets.py checks it).
       - name: Build
-        run: bundle exec jekyll build
+        run: |
+          bundle exec jekyll build
+          for code in en es de pl pt it nl; do
+            bundle exec jekyll build --config "_config.yml,_langues/$code.yml" --destination "_site/$code"
+          done
         env:
           JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@v3

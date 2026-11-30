@@ -1,0 +1,14 @@
+{%- comment -%}
+Sets, for the page being rendered:
+  lang    its language code
+  langue  the matching entry of _data/langues.yml
+  i18n    the interface strings of that language (French when one is missing)
+  adresse this page's address in every language (they share permalinks);
+          the home page for the 404 page, which only exists in French
+Usage: {% include langue.html %} at the top of an include, before using them.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign langue = site.data.langues | where: "code", lang | first -%}
+{%- assign i18n = site.data.interface[lang] | default: site.data.interface.fr -%}
+{%- assign adresse = page.url -%}
+{%- if page.url == "/404.html" -%}{%- assign adresse = "/" -%}{%- endif -%}

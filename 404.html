@@ -1,0 +1,31 @@
+---
+title: Page introuvable
+layout: default
+permalink: /404.html
+nav_exclude: true
+search_exclude: true
+lang: fr
+---
+
+<script>
+  // A page that exists in French but is not translated yet: every language
+  // shares the same addresses, so the French page is one prefix away.
+  (function () {
+    var racine = {{ site.racine | jsonify }};
+    var codes = [{% for l in site.data.langues %}{% unless l.defaut %}{{ l.code | jsonify }}{% unless forloop.last %}, {% endunless %}{% endunless %}{% endfor %}];
+    var chemin = window.location.pathname;
+    for (var i = 0; i < codes.length; i++) {
+      var prefixe = racine + "/" + codes[i] + "/";
+      if (chemin.indexOf(prefixe) === 0) {
+        window.location.replace(racine + "/" + chemin.slice(prefixe.length) + window.location.search + window.location.hash);
+        return;
+      }
+    }
+  })();
+</script>
+
+# Page introuvable
+
+Cette page n'existe pas, ou plus. / This page does not exist, or no longer does.
+
+[← Accueil / Home]({{ '/' | relative_url }}){: .btn .btn-primary }

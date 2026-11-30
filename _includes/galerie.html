@@ -4,7 +4,8 @@ Usage:
   {% include galerie.html dossier="house-view" images="a.jpg|Légende A;b.webp|Légende B" %}
 Each entry is "file|caption"; files live in assets/images/<dossier>/, or
 straight under assets/images/ when `dossier` is left out (entries then carry
-their own sub-folder).
+their own sub-folder). Images are shared by every language: they are read
+from the root of the site (`racine`), not from the folder of the language.
 Optional: taille="petite" for thumbnails (catalogue items), "large" for two per row.
 {%- endcomment -%}
 {%- assign entrees = include.images | split: ";" -%}
@@ -13,7 +14,7 @@ Optional: taille="petite" for thumbnails (catalogue items), "large" for two per 
 <div class="et-galerie{% if include.taille %} et-galerie-{{ include.taille }}{% endif %}">
 {%- for entree in entrees -%}
   {%- assign champs = entree | strip | split: "|" -%}
-  {%- assign src = base | append: champs[0] | relative_url -%}
+  {%- assign src = site.racine | append: base | append: champs[0] -%}
   <figure>
     <a href="{{ src }}"><img src="{{ src }}" alt="{{ champs[1] | escape }}" loading="lazy"></a>
     {%- if champs[1] %}<figcaption>{{ champs[1] }}</figcaption>{% endif -%}

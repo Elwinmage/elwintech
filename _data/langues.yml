@@ -1,12 +1,62 @@
 # Languages the site is published in.
 #
-# `prefixe` is prepended to every internal path. The default language keeps an
-# empty prefix so today's French URLs stay at the root. Adding a language:
-#   1. add an entry here, e.g. { code: en, nom: English, prefixe: /en }
-#   2. copy index.md, poles/ and projets/ into en/ and translate them
-#   3. fill the matching key in the `resume` maps of _data/projets.yml
+# One Jekyll build per language (see .github/workflows/pages.yml): the default
+# one at the root, the others under their `prefixe`, each from the pages of its
+# own folder (en/, de/…) and with the settings of _langues/<code>.yml. Menus
+# and search are therefore per language. Images are shared: every language
+# reads them from the root of the site (`racine` in _config.yml).
+#
+# A page that is not translated yet falls back to the French one (404.html).
+#
+#   reeftank  page of the reeftank site in that language ("" = its home page)
+#
+# Adding a language:
+#   1. add an entry here
+#   2. add _langues/<code>.yml (copy one and translate it)
+#   3. add its block to _data/interface.yml, and its key to the `noms` and
+#      `resume` maps of _data/poles.yml and _data/projets.yml
+#   4. copy index.md, poles/ and projets/ into <code>/ and translate them
+#   5. add <code> to `exclude` in _config.yml and in every _langues/*.yml,
+#      and to the loop of .github/workflows/pages.yml
+#   scripts/check_projets.py tells what is missing.
 - code: fr
   nom: Français
   drapeau: "🇫🇷"
   prefixe: ""
+  reeftank: "fr.html"
   defaut: true
+- code: en
+  nom: English
+  drapeau: "🇬🇧"
+  prefixe: "/en"
+  reeftank: ""
+- code: es
+  nom: Español
+  drapeau: "🇪🇸"
+  prefixe: "/es"
+  reeftank: "es.html"
+- code: de
+  nom: Deutsch
+  drapeau: "🇩🇪"
+  prefixe: "/de"
+  reeftank: "de.html"
+- code: pl
+  nom: Polski
+  drapeau: "🇵🇱"
+  prefixe: "/pl"
+  reeftank: "pl.html"
+- code: pt
+  nom: Português
+  drapeau: "🇵🇹"
+  prefixe: "/pt"
+  reeftank: "pt.html"
+- code: it
+  nom: Italiano
+  drapeau: "🇮🇹"
+  prefixe: "/it"
+  reeftank: "it.html"
+- code: nl
+  nom: Nederlands
+  drapeau: "🇳🇱"
+  prefixe: "/nl"
+  reeftank: ""

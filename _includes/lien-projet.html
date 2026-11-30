@@ -1,0 +1,15 @@
+{%- comment -%}
+Sets `lien` and `depot_url` for the project `include.p`: its page in the
+current language, the French page when it is not translated yet, its GitHub
+repository when it has no page. Needs `urls` (the permalinks of this build).
+{%- endcomment -%}
+{%- assign depot_url = "" -%}
+{%- if include.p.depot -%}{%- assign depot_url = "https://github.com/Elwinmage/" | append: include.p.depot -%}{%- endif -%}
+{%- assign lien = depot_url -%}
+{%- if include.p.page -%}
+  {%- if urls contains include.p.page -%}
+    {%- assign lien = include.p.page | relative_url -%}
+  {%- else -%}
+    {%- assign lien = site.racine | append: include.p.page -%}
+  {%- endif -%}
+{%- endif -%}

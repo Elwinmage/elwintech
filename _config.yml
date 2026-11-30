@@ -10,6 +10,9 @@ description: Mes projets Home Assistant pour l'aquarium, la maison, l'eau extér
 
 url: "https://elwinmage.github.io"
 baseurl: "/elwintech"
+# Root of the whole site, whatever the language being built: shared images
+# and links from one language to another start here (see _data/langues.yml).
+racine: "/elwintech"
 
 lang: fr
 
@@ -67,10 +70,20 @@ gh_edit_branch: "main"
 gh_edit_view_mode: "tree"
 
 exclude:
+  # Folders end with a slash: Jekyll excludes by prefix, and a bare `de` would
+  # also throw away the `default` layout.
   - Gemfile
   - Gemfile.lock
-  - node_modules
-  - vendor
+  - node_modules/
+  - vendor/
   - .bundle
-  - scripts
+  - scripts/
   - README.md
+  # Translated pages: each language has a build of its own (_langues/<code>.yml).
+  - en/
+  - es/
+  - de/
+  - pl/
+  - pt/
+  - it/
+  - nl/

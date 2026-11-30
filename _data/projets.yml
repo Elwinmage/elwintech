@@ -6,8 +6,10 @@
 #
 # Fields
 #   slug     identifier, unique across the file (the GitHub repo name when there is one)
-#   nom      display name
+#   nom      display name, in the default language (French) or a proper name
+#   noms     display name in the other languages, when it is not a proper name
 #   etiquette  shorter name for the petal of the flower, when `nom` is too long
+#   etiquettes  the same in the other languages, when it has to be translated
 #   poles    ids from _data/poles.yml. A project may sit in several pôles; the
 #            first one is its home (used by the back link of its page)
 #   depot    GitHub repo under github.com/Elwinmage, or ~ when none exists yet
@@ -19,7 +21,7 @@
 #   liens    slugs of the projects it works with (lit together in the flower)
 #   page     internal documentation page, or ~ when the project has none yet
 #   externe  documentation hosted elsewhere (the reeftank site, for now)
-#   resume   one sentence per language
+#   resume   one sentence per language of _data/langues.yml
 # ---------------------------------------------------------------------------
 
 # --- Aquarium récifal (ReefTech) -------------------------------------------
@@ -39,6 +41,13 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "La carte Lovelace de tout l'écosystème récifal, et le seul moyen d'éditer les programmes avancés."
+    en: "The Lovelace card of the whole reef ecosystem, and the only way to edit advanced schedules."
+    es: "La tarjeta Lovelace de todo el ecosistema de arrecife, y la única forma de editar los programas avanzados."
+    de: "Die Lovelace-Karte für das gesamte Riff-Ökosystem und der einzige Weg, erweiterte Programme zu bearbeiten."
+    pl: "Karta Lovelace całego ekosystemu rafowego i jedyny sposób na edycję zaawansowanych programów."
+    pt: "O cartão Lovelace de todo o ecossistema de recife, e a única forma de editar os programas avançados."
+    it: "La card Lovelace di tutto l'ecosistema di barriera, e l'unico modo per modificare i programmi avanzati."
+    nl: "De Lovelace-kaart van het hele rifecosysteem, en de enige manier om geavanceerde programma's te bewerken."
 
 - slug: ha-reefbeat-component
   nom: ReefBeat
@@ -53,6 +62,13 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Les appareils Red Sea ReefBeat dans Home Assistant, en local et sans cloud."
+    en: "Red Sea ReefBeat devices in Home Assistant, locally and without the cloud."
+    es: "Los aparatos Red Sea ReefBeat en Home Assistant, en local y sin nube."
+    de: "Die Red-Sea-ReefBeat-Geräte in Home Assistant, lokal und ohne Cloud."
+    pl: "Urządzenia Red Sea ReefBeat w Home Assistant, lokalnie i bez chmury."
+    pt: "Os aparelhos Red Sea ReefBeat no Home Assistant, em local e sem cloud."
+    it: "I dispositivi Red Sea ReefBeat in Home Assistant, in locale e senza cloud."
+    nl: "De Red Sea ReefBeat-apparaten in Home Assistant, lokaal en zonder cloud."
 
 - slug: ha-aquamedic-component
   nom: Aqua Medic
@@ -67,6 +83,13 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Pompes de brassage, de remontée et écumeurs Aqua Medic, via l'API Gizwits."
+    en: "Aqua Medic wavemakers, return pumps and skimmers, through the Gizwits API."
+    es: "Bombas de movimiento, de retorno y skimmers Aqua Medic, mediante la API de Gizwits."
+    de: "Strömungspumpen, Rückförderpumpen und Abschäumer von Aqua Medic, über die Gizwits-API."
+    pl: "Pompy cyrkulacyjne, pompy powrotne i odpieniacze Aqua Medic, przez API Gizwits."
+    pt: "Bombas de circulação, de retorno e escumadores Aqua Medic, através da API Gizwits."
+    it: "Pompe di movimento, di risalita e schiumatoi Aqua Medic, tramite l'API Gizwits."
+    nl: "Stromingspompen, opvoerpompen en eiwitafschuimers van Aqua Medic, via de Gizwits-API."
 
 - slug: ha-vson-component
   nom: VSON
@@ -81,6 +104,13 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Distributeurs de nourriture VSON, par le cloud du fabricant ou en local après reflashage en ESPHome."
+    en: "VSON fish feeders, through the manufacturer's cloud or locally once reflashed with ESPHome."
+    es: "Comederos automáticos VSON, a través de la nube del fabricante o en local tras reflashearlos con ESPHome."
+    de: "VSON-Futterautomaten, über die Hersteller-Cloud oder lokal nach dem Umflashen auf ESPHome."
+    pl: "Karmniki VSON, przez chmurę producenta lub lokalnie po wgraniu ESPHome."
+    pt: "Alimentadores automáticos VSON, pela cloud do fabricante ou em local depois de reprogramados com ESPHome."
+    it: "Mangiatoie automatiche VSON, tramite il cloud del produttore o in locale dopo il reflash con ESPHome."
+    nl: "VSON-voederautomaten, via de cloud van de fabrikant of lokaal na het herflashen met ESPHome."
 
 - slug: ha-reef-maintenance-component
   nom: Reef Maintenance
@@ -96,6 +126,13 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Nettoyage et usure des équipements auxquels Home Assistant ne sait pas parler."
+    en: "Cleaning and wear of the equipment Home Assistant cannot talk to."
+    es: "Limpieza y desgaste de los equipos con los que Home Assistant no sabe hablar."
+    de: "Reinigung und Verschleiß der Geräte, mit denen Home Assistant nicht sprechen kann."
+    pl: "Czyszczenie i zużycie sprzętu, z którym Home Assistant nie potrafi rozmawiać."
+    pt: "Limpeza e desgaste dos equipamentos com que o Home Assistant não sabe falar."
+    it: "Pulizia e usura delle apparecchiature con cui Home Assistant non sa parlare."
+    nl: "Reiniging en slijtage van de apparatuur waarmee Home Assistant niet kan praten."
 
 - slug: ha-reef-blueprints
   nom: Reef Blueprints
@@ -111,6 +148,13 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Automatisations partagées : entretien en retard, appareil injoignable, test de chauffage."
+    en: "Shared automations: overdue maintenance, unreachable device, heater test."
+    es: "Automatizaciones compartidas: mantenimiento atrasado, aparato inaccesible, prueba del calentador."
+    de: "Gemeinsame Automatisierungen: überfällige Wartung, nicht erreichbares Gerät, Heizungstest."
+    pl: "Wspólne automatyzacje: zaległa konserwacja, nieosiągalne urządzenie, test grzałki."
+    pt: "Automatizações partilhadas: manutenção em atraso, aparelho inacessível, teste do aquecedor."
+    it: "Automazioni condivise: manutenzione in ritardo, dispositivo irraggiungibile, test del riscaldatore."
+    nl: "Gedeelde automatiseringen: achterstallig onderhoud, onbereikbaar apparaat, verwarmingstest."
 
 - slug: reefbeatEnergyBackup
   nom: Energy Backup
@@ -125,10 +169,25 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Service sur Raspberry Pi qui tient le matériel vital du bac pendant une coupure de courant."
+    en: "A Raspberry Pi service that keeps the tank's vital equipment running during a power cut."
+    es: "Servicio en Raspberry Pi que mantiene el equipo vital del acuario durante un corte de luz."
+    de: "Dienst auf einem Raspberry Pi, der die lebenswichtige Technik des Beckens bei einem Stromausfall am Laufen hält."
+    pl: "Usługa na Raspberry Pi, która podtrzymuje kluczowy sprzęt akwarium podczas awarii zasilania."
+    pt: "Serviço em Raspberry Pi que mantém o equipamento vital do aquário durante um corte de energia."
+    it: "Servizio su Raspberry Pi che tiene in funzione l'attrezzatura vitale della vasca durante un'interruzione di corrente."
+    nl: "Dienst op een Raspberry Pi die de vitale apparatuur van de bak draaiende houdt tijdens een stroomstoring."
 
 - slug: reeftank-catalog
   nom: reeftank-catalog
   etiquette: Catalogue
+  etiquettes:
+    en: Catalog
+    es: Catálogo
+    de: Katalog
+    pl: Katalog
+    pt: Catálogo
+    it: Catalogo
+    nl: Catalogus
   poles: [catalogues, aquarium]
   depot: reeftank-catalog
   statut: publie
@@ -140,6 +199,13 @@
   externe: ~
   resume:
     fr: "Les fiches de poissons, d'invertébrés et de plantes utilisées par la vue aquarium."
+    en: "The fish, invertebrate and plant records used by the aquarium view."
+    es: "Las fichas de peces, invertebrados y plantas que usa la vista del acuario."
+    de: "Die Steckbriefe von Fischen, Wirbellosen und Pflanzen, die die Aquarienansicht verwendet."
+    pl: "Karty ryb, bezkręgowców i roślin używane przez widok akwarium."
+    pt: "As fichas de peixes, invertebrados e plantas usadas pela vista do aquário."
+    it: "Le schede di pesci, invertebrati e piante usate dalla vista dell'acquario."
+    nl: "De fiches van vissen, ongewervelden en planten die de aquariumweergave gebruikt."
 
 - slug: ha-reeftank-component
   nom: ReefTank
@@ -154,9 +220,24 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Le bac lui-même : scènes, vivant et suivi des paramètres de l'eau."
+    en: "The tank itself: scenes, livestock and water parameter tracking."
+    es: "El propio acuario: escenas, seres vivos y seguimiento de los parámetros del agua."
+    de: "Das Becken selbst: Szenen, Besatz und Überwachung der Wasserwerte."
+    pl: "Samo akwarium: sceny, obsada i śledzenie parametrów wody."
+    pt: "O próprio aquário: cenas, seres vivos e acompanhamento dos parâmetros da água."
+    it: "La vasca stessa: scene, organismi e monitoraggio dei parametri dell'acqua."
+    nl: "De bak zelf: scènes, bewoners en opvolging van de waterwaarden."
 
 - slug: reefbeat-devices-simulator
   nom: Simulateur ReefBeat
+  noms:
+    en: ReefBeat simulator
+    es: Simulador ReefBeat
+    de: ReefBeat-Simulator
+    pl: Symulator ReefBeat
+    pt: Simulador ReefBeat
+    it: Simulatore ReefBeat
+    nl: ReefBeat-simulator
   poles: [aquarium]
   depot: reefbeat-devices-simulator
   statut: publie
@@ -166,9 +247,24 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "Simule les appareils Red Sea pour développer et tester sans matériel sous la main."
+    en: "Simulates Red Sea devices to develop and test without the hardware at hand."
+    es: "Simula los aparatos Red Sea para desarrollar y probar sin tener el hardware a mano."
+    de: "Simuliert die Red-Sea-Geräte, um ohne Hardware zu entwickeln und zu testen."
+    pl: "Symuluje urządzenia Red Sea, aby rozwijać i testować bez sprzętu pod ręką."
+    pt: "Simula os aparelhos Red Sea para desenvolver e testar sem o hardware à mão."
+    it: "Simula i dispositivi Red Sea per sviluppare e testare senza l'hardware a portata di mano."
+    nl: "Simuleert de Red Sea-apparaten om te ontwikkelen en te testen zonder de hardware bij de hand."
 
 - slug: reeftank-site
   nom: Site ReefTech
+  noms:
+    en: ReefTech site
+    es: Sitio ReefTech
+    de: ReefTech-Website
+    pl: Strona ReefTech
+    pt: Site ReefTech
+    it: Sito ReefTech
+    nl: ReefTech-site
   poles: [aquarium]
   depot: reeftank
   statut: publie
@@ -178,6 +274,13 @@
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
     fr: "La documentation détaillée du pôle aquarium, avec ses tableaux de compatibilité et ses modèles 3D."
+    en: "The detailed documentation of the aquarium section, with its compatibility tables and 3D models."
+    es: "La documentación detallada de la sección acuario, con sus tablas de compatibilidad y sus modelos 3D."
+    de: "Die ausführliche Dokumentation des Aquarium-Bereichs, mit Kompatibilitätstabellen und 3D-Modellen."
+    pl: "Szczegółowa dokumentacja działu akwarium, z tabelami zgodności i modelami 3D."
+    pt: "A documentação detalhada da secção aquário, com as suas tabelas de compatibilidade e os seus modelos 3D."
+    it: "La documentazione dettagliata della sezione acquario, con le tabelle di compatibilità e i modelli 3D."
+    nl: "De uitgebreide documentatie van het onderdeel aquarium, met compatibiliteitstabellen en 3D-modellen."
 
 # --- Maison -----------------------------------------------------------------
 
@@ -194,6 +297,13 @@
   externe: ~
   resume:
     fr: "Une vue 3D vivante de la maison et du terrain, construite depuis un plan et des données publiques d'altimétrie."
+    en: "A live 3D view of the house and its grounds, built from a floor plan and public elevation data."
+    es: "Una vista 3D viva de la casa y del terreno, construida a partir de un plano y de datos públicos de altimetría."
+    de: "Eine lebendige 3D-Ansicht von Haus und Grundstück, aufgebaut aus einem Grundriss und öffentlichen Höhendaten."
+    pl: "Żywy widok 3D domu i działki, zbudowany z planu i publicznych danych wysokościowych."
+    pt: "Uma vista 3D viva da casa e do terreno, construída a partir de uma planta e de dados públicos de altimetria."
+    it: "Una vista 3D viva della casa e del terreno, costruita da una planimetria e da dati altimetrici pubblici."
+    nl: "Een levende 3D-weergave van het huis en het terrein, opgebouwd uit een plattegrond en openbare hoogtegegevens."
 
 - slug: ha-window-airing
   nom: Window Airing
@@ -208,6 +318,13 @@
   externe: ~
   resume:
     fr: "Surveille l'aération pièce par pièce : fenêtre ouverte trop longtemps, pluie qui arrive, climatisation coupée pour rien."
+    en: "Monitors airing room by room: a window open for too long, rain coming, air conditioning switched off for nothing."
+    es: "Vigila la ventilación habitación por habitación: ventana abierta demasiado tiempo, lluvia que llega, climatización apagada para nada."
+    de: "Überwacht das Lüften Raum für Raum: Fenster zu lange offen, aufziehender Regen, Klimaanlage umsonst abgeschaltet."
+    pl: "Pilnuje wietrzenia pomieszczenie po pomieszczeniu: okno otwarte zbyt długo, nadchodzący deszcz, klimatyzacja wyłączona na darmo."
+    pt: "Vigia o arejamento divisão a divisão: janela aberta demasiado tempo, chuva a chegar, climatização desligada para nada."
+    it: "Controlla l'aerazione stanza per stanza: finestra aperta troppo a lungo, pioggia in arrivo, climatizzazione spenta per niente."
+    nl: "Bewaakt het luchten kamer per kamer: raam te lang open, regen op komst, airco voor niets uitgeschakeld."
 
 # --- Eau extérieure ---------------------------------------------------------
 
@@ -223,9 +340,73 @@
   externe: ~
   resume:
     fr: "Détecte à la caméra si la bâche ou le volet de la piscine est déployé, sans aucun capteur à poser."
+    en: "Detects with the camera whether the pool cover or shutter is deployed, with no sensor to install."
+    es: "Detecta con la cámara si la lona o la persiana de la piscina está desplegada, sin instalar ningún sensor."
+    de: "Erkennt per Kamera, ob die Plane oder die Rollladenabdeckung des Pools ausgefahren ist, ganz ohne Sensor."
+    pl: "Wykrywa kamerą, czy plandeka lub roleta basenu jest rozłożona, bez montowania żadnego czujnika."
+    pt: "Deteta com a câmara se a lona ou a persiana da piscina está aberta, sem instalar qualquer sensor."
+    it: "Rileva con la telecamera se il telo o la tapparella della piscina è steso, senza installare alcun sensore."
+    nl: "Detecteert met de camera of het zeil of het rolluik van het zwembad is uitgerold, zonder een sensor te plaatsen."
+
+- slug: ha-esphome-emec
+  nom: EMEC pH / Redox
+  poles: [eau, materiel]
+  depot: ha-esphome-emec
+  statut: en-cours
+  magasin: false
+  icone: ~
+  famille: materiel
+  liens: [ha-usr-modbus-bridge]
+  page: /projets/emec/
+  externe: ~
+  resume:
+    fr: "Le régulateur pH / Redox EMEC WDPHRH de la piscine et ses pompes doseuses, lus et réglés en RS-485 depuis un ESP32."
+    en: "The pool's EMEC WDPHRH pH / Redox controller and its dosing pumps, read and set over RS-485 from an ESP32."
+    es: "El regulador de pH / Redox EMEC WDPHRH de la piscina y sus bombas dosificadoras, leídos y ajustados por RS-485 desde un ESP32."
+    de: "Der pH-/Redox-Regler EMEC WDPHRH des Pools und seine Dosierpumpen, über RS-485 von einem ESP32 ausgelesen und eingestellt."
+    pl: "Basenowy regulator pH / Redox EMEC WDPHRH i jego pompy dozujące, odczytywane i ustawiane przez RS-485 z ESP32."
+    pt: "O regulador de pH / Redox EMEC WDPHRH da piscina e as suas bombas doseadoras, lidos e regulados por RS-485 a partir de um ESP32."
+    it: "Il regolatore pH / Redox EMEC WDPHRH della piscina e le sue pompe dosatrici, letti e regolati in RS-485 da un ESP32."
+    nl: "De pH-/Redox-regelaar EMEC WDPHRH van het zwembad en zijn doseerpompen, uitgelezen en ingesteld via RS-485 vanaf een ESP32."
+
+- slug: ha-esphome-hayward
+  nom: Pompe à chaleur Hayward
+  noms:
+    en: Hayward heat pump
+    es: Bomba de calor Hayward
+    de: Hayward-Wärmepumpe
+    pl: Pompa ciepła Hayward
+    pt: Bomba de calor Hayward
+    it: Pompa di calore Hayward
+    nl: Hayward-warmtepomp
+  poles: [eau, materiel]
+  depot: ha-esphome-hayward
+  statut: publie
+  magasin: false
+  icone: ~
+  famille: materiel
+  page: /projets/hayward/
+  externe: ~
+  resume:
+    fr: "La pompe à chaleur de piscine Hayward / Silverline pilotée en RS-485 par un ESP32, à la place de son module Wi-Fi."
+    en: "The Hayward / Silverline pool heat pump driven over RS-485 by an ESP32, in place of its Wi-Fi module."
+    es: "La bomba de calor de piscina Hayward / Silverline controlada por RS-485 con un ESP32, en lugar de su módulo Wi-Fi."
+    de: "Die Pool-Wärmepumpe Hayward / Silverline, über RS-485 von einem ESP32 gesteuert, anstelle ihres WLAN-Moduls."
+    pl: "Basenowa pompa ciepła Hayward / Silverline sterowana przez RS-485 z ESP32, zamiast jej modułu Wi-Fi."
+    pt: "A bomba de calor de piscina Hayward / Silverline comandada por RS-485 por um ESP32, no lugar do seu módulo Wi-Fi."
+    it: "La pompa di calore per piscina Hayward / Silverline comandata in RS-485 da un ESP32, al posto del suo modulo Wi-Fi."
+    nl: "De zwembadwarmtepomp Hayward / Silverline, via RS-485 aangestuurd door een ESP32, in plaats van zijn wifi-module."
 
 - slug: puits
   nom: Puits
+  noms:
+    en: Well
+    es: Pozo
+    de: Brunnen
+    pl: Studnia
+    pt: Poço
+    it: Pozzo
+    nl: Put
   poles: [eau]
   depot: ~
   statut: idee
@@ -235,6 +416,13 @@
   externe: ~
   resume:
     fr: "Surveillance de la pompe et du pressostat du puits, avec détection de fuite sur le réseau."
+    en: "Monitoring of the well pump and pressure switch, with leak detection on the network."
+    es: "Vigilancia de la bomba y del presostato del pozo, con detección de fugas en la red."
+    de: "Überwachung von Pumpe und Druckschalter des Brunnens, mit Leckerkennung im Leitungsnetz."
+    pl: "Nadzór nad pompą i presostatem studni, z wykrywaniem wycieków w instalacji."
+    pt: "Vigilância da bomba e do pressostato do poço, com deteção de fugas na rede."
+    it: "Monitoraggio della pompa e del pressostato del pozzo, con rilevamento delle perdite sulla rete."
+    nl: "Bewaking van de pomp en de drukschakelaar van de put, met lekdetectie op het leidingnet."
 
 # --- Entretien --------------------------------------------------------------
 
@@ -251,6 +439,13 @@
   externe: ~
   resume:
     fr: "Les tâches d'entretien de la maison par lieu et par équipement : clim, chauffage, filtration, avec rappels et historique."
+    en: "The maintenance tasks of the house by place and by piece of equipment: air conditioning, heating, filtration, with reminders and history."
+    es: "Las tareas de mantenimiento de la casa por lugar y por equipo: climatización, calefacción, filtración, con recordatorios e historial."
+    de: "Die Wartungsaufgaben im Haus nach Ort und Gerät: Klimaanlage, Heizung, Filterung, mit Erinnerungen und Verlauf."
+    pl: "Zadania konserwacyjne w domu według miejsca i urządzenia: klimatyzacja, ogrzewanie, filtracja, z przypomnieniami i historią."
+    pt: "As tarefas de manutenção da casa por local e por equipamento: climatização, aquecimento, filtração, com lembretes e histórico."
+    it: "Le attività di manutenzione della casa per luogo e per apparecchio: climatizzazione, riscaldamento, filtrazione, con promemoria e cronologia."
+    nl: "De onderhoudstaken van het huis per plaats en per toestel: airco, verwarming, filtratie, met herinneringen en geschiedenis."
 
 - slug: ha-maintenance-ui
   nom: Maintenance UI
@@ -263,6 +458,13 @@
   externe: ~
   resume:
     fr: "Le module de rendu partagé entre la carte d'entretien de la maison et celle de l'aquarium."
+    en: "The rendering module shared by the house maintenance card and the aquarium one."
+    es: "El módulo de renderizado compartido entre la tarjeta de mantenimiento de la casa y la del acuario."
+    de: "Das Darstellungsmodul, das sich die Wartungskarte des Hauses und die des Aquariums teilen."
+    pl: "Moduł renderowania wspólny dla karty konserwacji domu i karty akwarium."
+    pt: "O módulo de renderização partilhado entre o cartão de manutenção da casa e o do aquário."
+    it: "Il modulo di rendering condiviso tra la card di manutenzione della casa e quella dell'acquario."
+    nl: "De weergavemodule die de onderhoudskaart van het huis en die van het aquarium delen."
 
 # --- Infrastructure ---------------------------------------------------------
 
@@ -278,6 +480,13 @@
   externe: ~
   resume:
     fr: "L'état des serveurs Linux et de leurs sauvegardes dans Home Assistant : agent MQTT, intégration, carte et blueprint d'alerte."
+    en: "The state of Linux servers and their backups in Home Assistant: MQTT agent, integration, card and alert blueprint."
+    es: "El estado de los servidores Linux y de sus copias de seguridad en Home Assistant: agente MQTT, integración, tarjeta y blueprint de alerta."
+    de: "Der Zustand von Linux-Servern und ihren Backups in Home Assistant: MQTT-Agent, Integration, Karte und Alarm-Blueprint."
+    pl: "Stan serwerów Linux i ich kopii zapasowych w Home Assistant: agent MQTT, integracja, karta i blueprint alertów."
+    pt: "O estado dos servidores Linux e das suas cópias de segurança no Home Assistant: agente MQTT, integração, cartão e blueprint de alerta."
+    it: "Lo stato dei server Linux e dei loro backup in Home Assistant: agente MQTT, integrazione, card e blueprint di avviso."
+    nl: "De toestand van Linux-servers en hun back-ups in Home Assistant: MQTT-agent, integratie, kaart en waarschuwingsblueprint."
 
 - slug: ha-vpn-monitor-component
   nom: VPN Monitor
@@ -291,6 +500,13 @@
   externe: ~
   resume:
     fr: "Qui est connecté au VPN, depuis quand et avec quel trafic : WireGuard via WGDashboard, et OpenVPN."
+    en: "Who is connected to the VPN, since when and with how much traffic: WireGuard through WGDashboard, and OpenVPN."
+    es: "Quién está conectado a la VPN, desde cuándo y con qué tráfico: WireGuard mediante WGDashboard, y OpenVPN."
+    de: "Wer mit dem VPN verbunden ist, seit wann und mit welchem Datenverkehr: WireGuard über WGDashboard sowie OpenVPN."
+    pl: "Kto jest połączony z VPN, od kiedy i z jakim ruchem: WireGuard przez WGDashboard oraz OpenVPN."
+    pt: "Quem está ligado à VPN, desde quando e com que tráfego: WireGuard através do WGDashboard, e OpenVPN."
+    it: "Chi è connesso alla VPN, da quando e con quale traffico: WireGuard tramite WGDashboard, e OpenVPN."
+    nl: "Wie met de VPN verbonden is, sinds wanneer en met hoeveel verkeer: WireGuard via WGDashboard, en OpenVPN."
 
 - slug: ha-git-repo-monitor
   nom: Git Repo Monitor
@@ -303,6 +519,13 @@
   externe: ~
   resume:
     fr: "L'état de tous les dépôts git de la machine de développement, vu depuis un tableau de bord."
+    en: "The state of every git repository of the development machine, seen from a dashboard."
+    es: "El estado de todos los repositorios git de la máquina de desarrollo, visto desde un panel."
+    de: "Der Zustand aller Git-Repositorys des Entwicklungsrechners, auf einem Dashboard."
+    pl: "Stan wszystkich repozytoriów git na maszynie deweloperskiej, widoczny na pulpicie."
+    pt: "O estado de todos os repositórios git da máquina de desenvolvimento, visto a partir de um painel."
+    it: "Lo stato di tutti i repository git della macchina di sviluppo, visto da una dashboard."
+    nl: "De toestand van alle git-repository's van de ontwikkelmachine, gezien vanaf een dashboard."
 
 # --- Catalogues partagés ----------------------------------------------------
 
@@ -317,6 +540,13 @@
   externe: ~
   resume:
     fr: "Équipements non connectés, suppléments et paramètres de l'eau, téléchargés par les intégrations."
+    en: "Unconnected equipment, supplements and water parameters, downloaded by the integrations."
+    es: "Equipos no conectados, suplementos y parámetros del agua, descargados por las integraciones."
+    de: "Nicht vernetzte Geräte, Zusätze und Wasserwerte, die von den Integrationen heruntergeladen werden."
+    pl: "Sprzęt bez łączności, suplementy i parametry wody, pobierane przez integracje."
+    pt: "Equipamentos não conectados, suplementos e parâmetros da água, descarregados pelas integrações."
+    it: "Apparecchi non connessi, integratori e parametri dell'acqua, scaricati dalle integrazioni."
+    nl: "Niet-verbonden apparatuur, supplementen en waterwaarden, gedownload door de integraties."
 
 - slug: house-catalog
   nom: house-catalog
@@ -329,10 +559,33 @@
   externe: ~
   resume:
     fr: "Arbres saison par saison, clôtures, terrasses, objets et poissons de bassin, dessinés par la vue maison."
+    en: "Trees season by season, fences, terraces, objects and pond fish, drawn by the house view."
+    es: "Árboles estación a estación, vallas, terrazas, objetos y peces de estanque, dibujados por la vista de la casa."
+    de: "Bäume Jahreszeit für Jahreszeit, Zäune, Terrassen, Objekte und Teichfische, gezeichnet von der Hausansicht."
+    pl: "Drzewa w kolejnych porach roku, ogrodzenia, tarasy, obiekty i ryby stawowe, rysowane przez widok domu."
+    pt: "Árvores estação a estação, vedações, terraços, objetos e peixes de lago, desenhados pela vista da casa."
+    it: "Alberi stagione per stagione, recinzioni, terrazze, oggetti e pesci da laghetto, disegnati dalla vista della casa."
+    nl: "Bomen per seizoen, omheiningen, terrassen, objecten en vijvervissen, getekend door de huisweergave."
 
 - slug: catalog-editor
   nom: Éditeur de catalogues
+  noms:
+    en: Catalog editor
+    es: Editor de catálogos
+    de: Katalog-Editor
+    pl: Edytor katalogów
+    pt: Editor de catálogos
+    it: Editor di cataloghi
+    nl: Cataloguseditor
   etiquette: Éditeur
+  etiquettes:
+    en: Editor
+    es: Editor
+    de: Editor
+    pl: Edytor
+    pt: Editor
+    it: Editor
+    nl: Editor
   poles: [catalogues]
   depot: catalog-editor
   statut: publie
@@ -343,6 +596,13 @@
   externe: ~
   resume:
     fr: "Une carte pour ajouter ou corriger une fiche de catalogue, et proposer la modification en pull request."
+    en: "A card to add or fix a catalog record, and submit the change as a pull request."
+    es: "Una tarjeta para añadir o corregir una ficha de catálogo y proponer el cambio como pull request."
+    de: "Eine Karte, um einen Katalogeintrag hinzuzufügen oder zu korrigieren und die Änderung als Pull Request vorzuschlagen."
+    pl: "Karta do dodawania lub poprawiania wpisu katalogu i zgłaszania zmiany jako pull request."
+    pt: "Um cartão para adicionar ou corrigir uma ficha de catálogo e propor a alteração em pull request."
+    it: "Una card per aggiungere o correggere una scheda di catalogo e proporre la modifica come pull request."
+    nl: "Een kaart om een catalogusfiche toe te voegen of te verbeteren, en de wijziging als pull request voor te stellen."
 
 # --- Matériel et appareils --------------------------------------------------
 
@@ -358,22 +618,53 @@
   externe: ~
   resume:
     fr: "Les cartes relais réseau USR-R16 comme interrupteurs Home Assistant."
+    en: "USR-R16 network relay boards as Home Assistant switches."
+    es: "Las placas de relés de red USR-R16 como interruptores de Home Assistant."
+    de: "Die Netzwerk-Relaiskarten USR-R16 als Schalter in Home Assistant."
+    pl: "Sieciowe płytki przekaźnikowe USR-R16 jako przełączniki Home Assistant."
+    pt: "As placas de relés de rede USR-R16 como interruptores do Home Assistant."
+    it: "Le schede relè di rete USR-R16 come interruttori di Home Assistant."
+    nl: "De USR-R16-netwerkrelaiskaarten als schakelaars in Home Assistant."
 
 - slug: ha-usr-modbus-bridge
   nom: Pont Modbus
-  poles: [materiel]
+  noms:
+    en: Modbus bridge
+    es: Puente Modbus
+    de: Modbus-Brücke
+    pl: Most Modbus
+    pt: Ponte Modbus
+    it: Bridge Modbus
+    nl: Modbus-brug
+  poles: [materiel, eau]
   depot: ha-usr-modbus-bridge
   statut: publie
   magasin: false
   icone: ha-usr-modbus-bridge.webp
   famille: materiel
+  liens: [ha-esphome-emec]
   page: ~
   externe: ~
   resume:
-    fr: "Passerelle RS485/Modbus vers Home Assistant, pour les pompes de piscine et les pompes à chaleur."
+    fr: "Passerelle RS-485/Modbus vers Home Assistant par un convertisseur réseau : pompe de piscine, régulateur de pH EMEC, pompe à chaleur."
+    en: "RS-485/Modbus gateway to Home Assistant through a network converter: pool pump, EMEC pH controller, heat pump."
+    es: "Pasarela RS-485/Modbus hacia Home Assistant mediante un conversor de red: bomba de piscina, regulador de pH EMEC, bomba de calor."
+    de: "RS-485/Modbus-Gateway zu Home Assistant über einen Netzwerkkonverter: Poolpumpe, EMEC-pH-Regler, Wärmepumpe."
+    pl: "Bramka RS-485/Modbus do Home Assistant przez konwerter sieciowy: pompa basenowa, regulator pH EMEC, pompa ciepła."
+    pt: "Gateway RS-485/Modbus para o Home Assistant através de um conversor de rede: bomba de piscina, regulador de pH EMEC, bomba de calor."
+    it: "Gateway RS-485/Modbus verso Home Assistant tramite un convertitore di rete: pompa della piscina, regolatore di pH EMEC, pompa di calore."
+    nl: "RS-485/Modbus-gateway naar Home Assistant via een netwerkconverter: zwembadpomp, EMEC-pH-regelaar, warmtepomp."
 
 - slug: vson-fish-feeder
   nom: Distributeur VSON libéré
+  noms:
+    en: Freed VSON feeder
+    es: Comedero VSON liberado
+    de: Befreiter VSON-Futterautomat
+    pl: Uwolniony karmnik VSON
+    pt: Alimentador VSON libertado
+    it: Mangiatoia VSON liberata
+    nl: Bevrijde VSON-voederautomaat
   poles: [materiel, aquarium]
   depot: ~
   statut: publie
@@ -384,6 +675,13 @@
   externe: ~
   resume:
     fr: "Le firmware d'un distributeur VSON du commerce remplacé par ESPHome, pour le rendre entièrement local."
+    en: "The firmware of an off-the-shelf VSON feeder replaced with ESPHome, to make it fully local."
+    es: "El firmware de un comedero VSON comercial sustituido por ESPHome, para hacerlo totalmente local."
+    de: "Die Firmware eines handelsüblichen VSON-Futterautomaten durch ESPHome ersetzt, um ihn vollständig lokal zu machen."
+    pl: "Oprogramowanie sklepowego karmnika VSON zastąpione przez ESPHome, aby działał w pełni lokalnie."
+    pt: "O firmware de um alimentador VSON comercial substituído por ESPHome, para o tornar totalmente local."
+    it: "Il firmware di una mangiatoia VSON commerciale sostituito con ESPHome, per renderla completamente locale."
+    nl: "De firmware van een VSON-voederautomaat uit de winkel vervangen door ESPHome, om hem volledig lokaal te maken."
 
 - slug: aquapilot
   nom: AquaPilot
@@ -396,9 +694,24 @@
   externe: ~
   resume:
     fr: "Une carte ESP32-S3 de mesure de l'eau, pensée pour l'aquarium comme pour la piscine."
+    en: "An ESP32-S3 water measurement board, designed for the aquarium as well as the pool."
+    es: "Una placa ESP32-S3 de medición del agua, pensada tanto para el acuario como para la piscina."
+    de: "Eine ESP32-S3-Platine zur Wassermessung, gedacht für das Aquarium ebenso wie für den Pool."
+    pl: "Płytka ESP32-S3 do pomiarów wody, pomyślana zarówno dla akwarium, jak i basenu."
+    pt: "Uma placa ESP32-S3 de medição da água, pensada tanto para o aquário como para a piscina."
+    it: "Una scheda ESP32-S3 per la misura dell'acqua, pensata per l'acquario come per la piscina."
+    nl: "Een ESP32-S3-printplaat voor watermetingen, bedoeld voor zowel het aquarium als het zwembad."
 
 - slug: reef-colorimeter
   nom: Colorimètre
+  noms:
+    en: Colorimeter
+    es: Colorímetro
+    de: Kolorimeter
+    pl: Kolorymetr
+    pt: Colorímetro
+    it: Colorimetro
+    nl: Colorimeter
   poles: [materiel, aquarium]
   depot: ~
   statut: idee
@@ -408,3 +721,10 @@
   externe: ~
   resume:
     fr: "Lire les tests d'eau colorimétriques en photo, dans une chambre d'analyse imprimée en 3D."
+    en: "Reading colorimetric water tests from a photo, in a 3D-printed analysis chamber."
+    es: "Leer los test de agua colorimétricos con una foto, en una cámara de análisis impresa en 3D."
+    de: "Kolorimetrische Wassertests per Foto auslesen, in einer 3D-gedruckten Messkammer."
+    pl: "Odczyt kolorymetrycznych testów wody ze zdjęcia, w komorze analitycznej wydrukowanej w 3D."
+    pt: "Ler os testes de água colorimétricos por fotografia, numa câmara de análise impressa em 3D."
+    it: "Leggere i test colorimetrici dell'acqua da una foto, in una camera di analisi stampata in 3D."
+    nl: "Colorimetrische watertests aflezen van een foto, in een 3D-geprinte analysekamer."

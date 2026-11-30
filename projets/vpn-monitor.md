@@ -2,6 +2,7 @@
 title: VPN Monitor
 layout: default
 parent: Infrastructure
+pole: infrastructure
 nav_order: 2
 permalink: /projets/vpn-monitor/
 lang: fr
@@ -17,7 +18,7 @@ Qui est connecté au VPN, depuis quand, et avec quel trafic.
 
 `ha-vpn-monitor-component` · domaine `vpn_monitor` · [dépôt GitHub](https://github.com/Elwinmage/ha-vpn-monitor-component)
 
-<img class="et-capture" src="{{ '/assets/images/captures/vpn-monitor.png' | relative_url }}" alt="La carte VPN Monitor : les pairs d'un serveur, connectés ou non, avec leur trafic" width="560">
+<img class="et-capture" src="{{ site.racine }}/assets/images/captures/vpn-monitor.png" alt="La carte VPN Monitor : les pairs d'un serveur, connectés ou non, avec leur trafic" width="560">
 
 Carte réelle, données de démonstration.
 {: .et-note-capture }

@@ -1,0 +1,85 @@
+// Only what the theme does not already provide: the pôle grid of the home
+// page, the project tables and the status badges.
+
+.et-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.et-carte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid $border-color;
+  border-radius: 0.5rem;
+  background: $body-background-color;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: $link-color;
+    transform: translateY(-2px);
+  }
+
+  .et-carte-icone { font-size: 1.6rem; line-height: 1; }
+
+  .et-carte-titre {
+    font-weight: 600;
+    color: $body-heading-color;
+
+    em { font-style: normal; font-weight: 400; color: $link-color; }
+  }
+
+  .et-carte-texte { font-size: 0.78rem; color: $body-text-color; }
+
+  .et-carte-pied {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-size: 0.7rem;
+    color: $nav-child-link-color;
+  }
+}
+
+table.et-projets {
+  td { vertical-align: top; }
+
+  .et-col-statut { white-space: nowrap; }
+
+  code.et-depot {
+    font-size: 0.68rem;
+    color: $nav-child-link-color;
+    background: none;
+    padding: 0;
+  }
+}
+
+.et-statut { font-size: 0.78rem; }
+
+.et-magasin {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid $border-color;
+  border-radius: 0.6rem;
+  font-size: 0.66rem;
+  color: $nav-child-link-color;
+}
+
+.et-langues {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+
+  .et-langue {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid $border-color;
+    border-radius: 0.3rem;
+    font-size: 0.75rem;
+    text-decoration: none !important;
+  }
+
+  .et-langue-active { border-color: $link-color; color: $link-color; }
+}

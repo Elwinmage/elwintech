@@ -1,0 +1,11 @@
+{%- comment -%}
+Renders a project status. Usage: {% include statut.html statut=p.statut %}
+Vocabulary kept deliberately distinct from the device-support legend used by
+the per-repo tables (✅ 🚧 🧪 ❌), which says something else.
+{%- endcomment -%}
+{%- case include.statut -%}
+{%- when "publie" -%}<span class="et-statut et-publie" title="Utilisable aujourd'hui">✅&nbsp;publié</span>
+{%- when "en-cours" -%}<span class="et-statut et-en-cours" title="En cours d'écriture, utilisable mais mouvant">🚧&nbsp;en développement</span>
+{%- when "idee" -%}<span class="et-statut et-idee" title="Étudié, pas encore de code">💡&nbsp;à l'étude</span>
+{%- else -%}<span class="et-statut">{{ include.statut }}</span>
+{%- endcase -%}

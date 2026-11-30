@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------------------
+# ElwinTech -- umbrella documentation site for every Home Assistant project.
+#
+# French-only for now. The tree is ready for other languages: see
+# _data/langues.yml and the "Ajouter une langue" section of the README.
+# ---------------------------------------------------------------------------
+
+title: ElwinTech
+description: Mes projets Home Assistant pour l'aquarium, la maison, l'eau extérieure et l'entretien.
+
+url: "https://elwinmage.github.io"
+baseurl: "/elwintech"
+
+lang: fr
+
+# Theme. Not pinned on purpose, like the other repos: versions follow
+# upstream. Pin with "@v0.10.1" if a release ever breaks the build.
+remote_theme: just-the-docs/just-the-docs
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+encoding: UTF-8
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  typographic_symbols:
+    # Keep literal --- and --, converting them breaks table separators.
+    mdash: "---"
+    ndash: "--"
+
+# --- just-the-docs ---------------------------------------------------------
+
+color_scheme: elwintech
+search_enabled: true
+search:
+  heading_level: 3
+  previews: 2
+  tokenizer_separator: /[\s/]+/
+heading_anchors: true
+
+aux_links:
+  "GitHub": https://github.com/Elwinmage
+aux_links_new_tab: true
+
+nav_external_links:
+  - title: Site ReefTech (aquarium)
+    url: https://elwinmage.github.io/reeftank/fr.html
+    hide_icon: false
+
+back_to_top: true
+back_to_top_text: "Haut de page"
+
+footer_content: >-
+  Projets open source d'Elwinmage.
+  Documentation publiée sous licence CC BY-SA 4.0, code sous la licence de chaque dépôt.
+
+last_edit_timestamp: true
+last_edit_time_format: "%d/%m/%Y"
+gh_edit_link: true
+gh_edit_link_text: "Modifier cette page sur GitHub"
+gh_edit_repository: "https://github.com/Elwinmage/elwintech"
+gh_edit_branch: "main"
+gh_edit_view_mode: "tree"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .bundle
+  - scripts
+  - README.md

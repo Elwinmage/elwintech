@@ -1,0 +1,394 @@
+# ---------------------------------------------------------------------------
+# Single source of truth for every project shown on the site.
+#
+# Adding a project = one entry here. The pôle pages read this file through
+# _includes/liste-projets.html; nothing has to be regenerated.
+#
+# Fields
+#   slug     identifier, unique across the file (the GitHub repo name when there is one)
+#   nom      display name
+#   pole     one of the ids in _data/poles.yml
+#   depot    GitHub repo under github.com/Elwinmage, or ~ when none exists yet
+#   statut   publie | en-cours | idee          (rendered by _includes/statut.html)
+#   magasin  true when listed in the Home Assistant Marketplace (ex-HACS) catalog
+#   page     internal documentation page, or ~ when the project has none yet
+#   externe  documentation hosted elsewhere (the reeftank site, for now)
+#   resume   one sentence per language
+# ---------------------------------------------------------------------------
+
+# --- Aquarium récifal (ReefTech) -------------------------------------------
+
+- slug: ha-reefbeat-component
+  nom: ReefBeat
+  pole: aquarium
+  depot: ha-reefbeat-component
+  statut: publie
+  magasin: true
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Les appareils Red Sea ReefBeat dans Home Assistant, en local et sans cloud."
+
+- slug: ha-aquamedic-component
+  nom: Aqua Medic
+  pole: aquarium
+  depot: ha-aquamedic-component
+  statut: publie
+  magasin: true
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Pompes de brassage, de remontée et écumeurs Aqua Medic, via l'API Gizwits."
+
+- slug: ha-vson-component
+  nom: VSON
+  pole: aquarium
+  depot: ha-vson-component
+  statut: publie
+  magasin: false
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Distributeurs de nourriture VSON, par le cloud du fabricant ou en local après reflashage en ESPHome."
+
+- slug: ha-reeftank-component
+  nom: ReefTank
+  pole: aquarium
+  depot: ha-reeftank-component
+  statut: publie
+  magasin: true
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Le bac lui-même : scènes, vivant et suivi des paramètres de l'eau."
+
+- slug: ha-reef-maintenance-component
+  nom: Reef Maintenance
+  pole: aquarium
+  depot: ha-reef-maintenance-component
+  statut: publie
+  magasin: true
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Nettoyage et usure des équipements auxquels Home Assistant ne sait pas parler."
+
+- slug: ha-reef-card
+  nom: Reef Card
+  pole: aquarium
+  depot: ha-reef-card
+  statut: publie
+  magasin: true
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "La carte Lovelace de tout l'écosystème récifal, et le seul moyen d'éditer les programmes avancés."
+
+- slug: ha-reef-blueprints
+  nom: Reef Blueprints
+  pole: aquarium
+  depot: ha-reef-blueprints
+  statut: publie
+  magasin: false
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Automatisations partagées : entretien en retard, appareil injoignable, test de chauffage."
+
+- slug: reefbeatEnergyBackup
+  nom: Energy Backup
+  pole: aquarium
+  depot: reefbeatEnergyBackup
+  statut: publie
+  magasin: false
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Service sur Raspberry Pi qui tient le matériel vital du bac pendant une coupure de courant."
+
+- slug: reefbeat-devices-simulator
+  nom: Simulateur ReefBeat
+  pole: aquarium
+  depot: reefbeat-devices-simulator
+  statut: publie
+  magasin: false
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Simule les appareils Red Sea pour développer et tester sans matériel sous la main."
+
+- slug: reeftank-site
+  nom: Site ReefTech
+  pole: aquarium
+  depot: reeftank
+  statut: publie
+  magasin: false
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "La documentation détaillée du pôle aquarium, avec ses tableaux de compatibilité et ses modèles 3D."
+
+# --- Maison -----------------------------------------------------------------
+
+- slug: ha-house-view-component
+  nom: House View
+  pole: maison
+  depot: ha-house-view-component
+  statut: publie
+  magasin: true
+  page: /projets/house-view/
+  externe: ~
+  resume:
+    fr: "Une vue 3D vivante de la maison et du terrain, construite depuis un plan et des données publiques d'altimétrie."
+
+- slug: ha-window-airing
+  nom: Window Airing
+  pole: maison
+  depot: ha-window-airing
+  statut: publie
+  magasin: false
+  page: /projets/window-airing/
+  externe: ~
+  resume:
+    fr: "Surveille l'aération pièce par pièce : fenêtre ouverte trop longtemps, pluie qui arrive, climatisation coupée pour rien."
+
+# --- Eau extérieure ---------------------------------------------------------
+
+- slug: ha-pool-cover-component
+  nom: Pool Cover
+  pole: eau
+  depot: ha-pool-cover-component
+  statut: en-cours
+  magasin: false
+  page: /projets/pool-cover/
+  externe: ~
+  resume:
+    fr: "Détecte à la caméra si la bâche ou le volet de la piscine est déployé, sans aucun capteur à poser."
+
+- slug: poolmngr
+  nom: Pool Manager
+  pole: eau
+  depot: ~
+  statut: en-cours
+  magasin: false
+  page: /projets/piscine/
+  externe: ~
+  resume:
+    fr: "L'automatisation de la piscine : filtration, traitement, chauffage et pompes, en ESPHome et AppDaemon."
+
+- slug: ha-jardin
+  nom: Jardin
+  pole: eau
+  depot: ~
+  statut: en-cours
+  magasin: false
+  page: /projets/jardin/
+  externe: ~
+  resume:
+    fr: "Le contrôleur ESPHome de l'arrosage : circuits goutte-à-goutte et arroseurs, sur une carte 8 entrées / 8 relais."
+
+- slug: puits
+  nom: Puits
+  pole: eau
+  depot: ~
+  statut: en-cours
+  magasin: false
+  page: /projets/puits/
+  externe: ~
+  resume:
+    fr: "Surveillance de la pompe et du pressostat du puits, avec détection de fuite sur le réseau d'arrosage."
+
+# --- Entretien --------------------------------------------------------------
+
+- slug: ha-maintenance-hub
+  nom: Maintenance Hub
+  pole: entretien
+  depot: ha-maintenance-hub
+  statut: en-cours
+  magasin: false
+  page: /projets/maintenance-hub/
+  externe: ~
+  resume:
+    fr: "Les tâches d'entretien de la maison par lieu et par équipement : clim, chauffage, filtration, avec rappels et historique."
+
+- slug: ha-maintenance-ui
+  nom: Maintenance UI
+  pole: entretien
+  depot: ha-maintenance-ui
+  statut: en-cours
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Le module de rendu partagé entre la carte d'entretien de la maison et celle de l'aquarium."
+
+# --- Infrastructure ---------------------------------------------------------
+
+- slug: ha-host-agent
+  nom: Host Agent
+  pole: infrastructure
+  depot: ha-host-agent
+  statut: en-cours
+  magasin: false
+  page: /projets/host-agent/
+  externe: ~
+  resume:
+    fr: "L'état des serveurs et de leurs sauvegardes dans Home Assistant : agents MQTT, intégration et carte dédiée."
+
+- slug: ha-vpn-monitor-component
+  nom: VPN Monitor
+  pole: infrastructure
+  depot: ha-vpn-monitor-component
+  statut: en-cours
+  magasin: false
+  page: /projets/vpn-monitor/
+  externe: ~
+  resume:
+    fr: "Qui est connecté au VPN, depuis quand et avec quel trafic : WireGuard via WGDashboard, et OpenVPN."
+
+- slug: ha-git-repo-monitor
+  nom: Git Repo Monitor
+  pole: infrastructure
+  depot: ha-git-repo-monitor
+  statut: en-cours
+  magasin: false
+  page: /projets/git-repo-monitor/
+  externe: ~
+  resume:
+    fr: "L'état de tous les dépôts git de la machine de développement, vu depuis un tableau de bord."
+
+# --- Catalogues partagés ----------------------------------------------------
+
+- slug: reeftech-catalog
+  nom: reeftech-catalog
+  pole: catalogues
+  depot: reeftech-catalog
+  statut: publie
+  magasin: false
+  page: /projets/catalogues/
+  externe: ~
+  resume:
+    fr: "Équipements non connectés, suppléments et paramètres de l'eau, téléchargés par les intégrations."
+
+- slug: reeftank-catalog
+  nom: reeftank-catalog
+  pole: catalogues
+  depot: reeftank-catalog
+  statut: publie
+  magasin: false
+  page: /projets/catalogues/
+  externe: ~
+  resume:
+    fr: "Les fiches de poissons et de coraux utilisées par la vue aquarium."
+
+- slug: house-catalog
+  nom: house-catalog
+  pole: catalogues
+  depot: house-catalog
+  statut: publie
+  magasin: false
+  page: /projets/catalogues/
+  externe: ~
+  resume:
+    fr: "Arbres saison par saison, objets du jardin et poissons de bassin, dessinés par la vue maison."
+
+- slug: catalog-editor
+  nom: Éditeur de catalogues
+  pole: catalogues
+  depot: reeftech_catalog_editor
+  statut: en-cours
+  magasin: false
+  page: /projets/catalogues/
+  externe: ~
+  resume:
+    fr: "Une carte pour ajouter ou corriger une fiche de catalogue, et proposer la modification en pull request."
+
+# --- Matériel et appareils --------------------------------------------------
+
+- slug: ha-usr-r16-component
+  nom: USR-R16
+  pole: materiel
+  depot: ha-usr-r16-component
+  statut: publie
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Les cartes relais réseau USR-R16 comme interrupteurs Home Assistant."
+
+- slug: ha-usr-modbus-bridge
+  nom: Pont Modbus
+  pole: materiel
+  depot: ha-usr-modbus-bridge
+  statut: publie
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Passerelle RS485/Modbus vers Home Assistant, pour les pompes de piscine et les pompes à chaleur."
+
+- slug: aquapilot
+  nom: AquaPilot
+  pole: materiel
+  depot: ~
+  statut: en-cours
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Une carte ESP32-S3 de mesure de l'eau, pensée pour l'aquarium comme pour la piscine."
+
+- slug: reef-colorimeter
+  nom: Colorimètre
+  pole: materiel
+  depot: ~
+  statut: idee
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Lire les tests d'eau colorimétriques en photo, dans une chambre d'analyse imprimée en 3D."
+
+- slug: vson-fish-feeder
+  nom: Distributeur VSON libéré
+  pole: materiel
+  depot: ~
+  statut: en-cours
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Remplacer le firmware d'un distributeur VSON du commerce pour le rendre entièrement local."
+
+- slug: liebherr-smartdevicebox
+  nom: Frigo Liebherr
+  pole: materiel
+  depot: ~
+  statut: idee
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Simuler la SmartDeviceBox d'un réfrigérateur Liebherr avec un ESP, pour un accès local."
+
+- slug: bosch-home-connect-local
+  nom: Lave-vaisselle Bosch
+  pole: materiel
+  depot: ~
+  statut: idee
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Parler en local à un lave-vaisselle Home Connect, sans passer par le cloud du fabricant."
+
+- slug: intuis-radiateurs
+  nom: Radiateurs Noirot
+  pole: materiel
+  depot: ~
+  statut: idee
+  magasin: false
+  page: ~
+  externe: ~
+  resume:
+    fr: "Piloter des radiateurs Noirot Tectonia sans la passerelle Intuis Connect."

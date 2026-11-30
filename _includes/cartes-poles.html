@@ -1,0 +1,16 @@
+{%- comment -%}
+The home page grid: one card per pôle, from _data/poles.yml.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign poles = site.data.poles | sort: "ordre" -%}
+<div class="et-grille">
+{%- for pole in poles -%}
+  {%- assign n = site.data.projets | where: "pole", pole.id | size -%}
+  <a class="et-carte" href="{{ pole.page | relative_url }}">
+    <span class="et-carte-icone" aria-hidden="true">{{ pole.icone }}</span>
+    <span class="et-carte-titre">{{ pole.nom }}{% if pole.marque %} <em>{{ pole.marque }}</em>{% endif %}</span>
+    <span class="et-carte-texte">{{ pole.resume[lang] }}</span>
+    <span class="et-carte-pied">{{ n }} projet{% if n > 1 %}s{% endif %}</span>
+  </a>
+{%- endfor -%}
+</div>

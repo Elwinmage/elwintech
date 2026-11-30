@@ -1,0 +1,21 @@
+# Same checks as the CI. Hooks bring their own dependencies, so a plain
+# `git commit` works on a fresh checkout.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        exclude: ^_config\.yml$   # Jekyll config holds unquoted regexes
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: check-projets
+        name: Vérifie _data/projets.yml et les pages liées
+        entry: python3 scripts/check_projets.py
+        language: python
+        additional_dependencies: [pyyaml]
+        pass_filenames: false
+        files: ^(_data/.*\.yml|poles/.*\.md|projets/.*\.md|scripts/check_projets\.py)$

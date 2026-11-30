@@ -1,0 +1,58 @@
+# The site's top-level sections. `ordre` drives both the home page and the
+# sidebar (it must match the nav_order of the matching page in poles/).
+- id: aquarium
+  nom: Aquarium récifal
+  marque: ReefTech
+  icone: "🐠"
+  ordre: 10
+  page: /poles/aquarium/
+  resume:
+    fr: "Pilotage et entretien d'un aquarium récifal : Red Sea ReefBeat, Aqua Medic, VSON, suivi des paramètres et du vivant."
+
+- id: maison
+  nom: Maison
+  icone: "🏠"
+  ordre: 20
+  page: /poles/maison/
+  resume:
+    fr: "La maison elle-même : vue 3D dynamique du bâtiment et du terrain, et surveillance de l'aération pièce par pièce."
+
+- id: eau
+  nom: Eau extérieure
+  icone: "💧"
+  ordre: 30
+  page: /poles/eau/
+  resume:
+    fr: "Piscine, puits et arrosage : traitement, bâche, pompes, pression du réseau et circuits d'arrosage du jardin."
+
+- id: entretien
+  nom: Entretien
+  icone: "🧰"
+  ordre: 40
+  page: /poles/entretien/
+  resume:
+    fr: "Les tâches récurrentes de la maison, au-delà de l'aquarium : climatisation, chauffage, filtration, par lieu et par équipement."
+
+- id: infrastructure
+  nom: Infrastructure
+  icone: "🖧"
+  ordre: 50
+  page: /poles/infrastructure/
+  resume:
+    fr: "Ce qui fait tourner le reste : serveurs et sauvegardes, accès VPN, état des dépôts git."
+
+- id: catalogues
+  nom: Catalogues partagés
+  icone: "📚"
+  ordre: 60
+  page: /poles/catalogues/
+  resume:
+    fr: "Les données que plusieurs intégrations se partagent : équipements, espèces, arbres et objets, et l'éditeur qui permet d'y contribuer."
+
+- id: materiel
+  nom: Matériel et appareils
+  icone: "🔧"
+  ordre: 70
+  page: /poles/materiel/
+  resume:
+    fr: "Cartes électroniques, ponts matériels et appareils du commerce rendus locaux : relais, Modbus, mesures, détournements de firmware."

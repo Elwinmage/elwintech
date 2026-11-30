@@ -1,0 +1,12 @@
+# Languages the site is published in.
+#
+# `prefixe` is prepended to every internal path. The default language keeps an
+# empty prefix so today's French URLs stay at the root. Adding a language:
+#   1. add an entry here, e.g. { code: en, nom: English, prefixe: /en }
+#   2. copy index.md, poles/ and projets/ into en/ and translate them
+#   3. fill the matching key in the `resume` maps of _data/projets.yml
+- code: fr
+  nom: Français
+  drapeau: "🇫🇷"
+  prefixe: ""
+  defaut: true

@@ -1,0 +1,17 @@
+{%- comment -%}
+Language selector. Hidden while a single language is published; it shows up on
+its own once a second entry lands in _data/langues.yml.
+{%- endcomment -%}
+{%- assign langues = site.data.langues -%}
+{%- if langues.size > 1 -%}
+{%- assign courante = page.lang | default: site.lang -%}
+<nav class="et-langues" aria-label="Langue">
+{%- for l in langues -%}
+  {%- if l.code == courante -%}
+  <span class="et-langue et-langue-active" aria-current="true">{{ l.drapeau }} {{ l.nom }}</span>
+  {%- else -%}
+  <a class="et-langue" href="{{ l.prefixe | append: '/' | relative_url }}" hreflang="{{ l.code }}">{{ l.drapeau }} {{ l.nom }}</a>
+  {%- endif -%}
+{%- endfor -%}
+</nav>
+{%- endif -%}

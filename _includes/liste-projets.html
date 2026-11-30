@@ -1,0 +1,34 @@
+{%- comment -%}
+Table of every project of one pôle, read from _data/projets.yml.
+Usage: {% include liste-projets.html pole="maison" %}
+
+Emitted as HTML rather than a markdown table: cells hold links and badges,
+and the theme styles a bare <table> the same way either way.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign projets = site.data.projets | where: "pole", include.pole -%}
+<table class="et-projets">
+  <thead>
+    <tr><th>Projet</th><th>État</th><th>Rôle</th></tr>
+  </thead>
+  <tbody>
+  {%- for p in projets -%}
+    {%- assign lien = "" -%}
+    {%- if p.page -%}{%- assign lien = p.page | relative_url -%}
+    {%- elsif p.externe -%}{%- assign lien = p.externe -%}
+    {%- elsif p.depot -%}{%- assign lien = "https://github.com/Elwinmage/" | append: p.depot -%}
+    {%- endif -%}
+    <tr>
+      <td>
+        {% if lien != "" %}<a href="{{ lien }}">{{ p.nom }}</a>{% else %}{{ p.nom }}{% endif %}
+        {%- if p.depot %}<br><code class="et-depot">{{ p.depot }}</code>{% endif -%}
+      </td>
+      <td class="et-col-statut">
+        {% include statut.html statut=p.statut %}
+        {%- if p.magasin %}<br><span class="et-magasin" title="Présent dans le catalogue du Marketplace Home Assistant">Marketplace</span>{% endif -%}
+      </td>
+      <td>{{ p.resume[lang] }}</td>
+    </tr>
+  {%- endfor -%}
+  </tbody>
+</table>

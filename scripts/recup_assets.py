@@ -60,6 +60,7 @@ IMAGES: list[tuple[str, str, str, int]] = [
     ("ha-house-view-component", "doc/images/anim-saisons.webp", "house-view/anim-saisons.webp", 0),
     ("ha-house-view-component", "doc/images/anim-fenetres.webp", "house-view/anim-fenetres.webp", 0),
     ("ha-house-view-component", "doc/images/anim-volets.webp", "house-view/anim-volets.webp", 0),
+    ("ha-house-view-component", "doc/images/anim-aeration.webp", "house-view/anim-aeration.webp", 0),
     ("ha-house-view-component", "doc/images/anim-arrosage.webp", "house-view/anim-arrosage.webp", 0),
     # --- Infrastructure ----------------------------------------------------
     ("ha-git-repo-monitor", "doc/img/card_fr.png", "git-repo-monitor/carte.png", 760),

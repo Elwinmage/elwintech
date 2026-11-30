@@ -328,7 +328,7 @@
   page: /projets/catalogues/
   externe: ~
   resume:
-    fr: "Arbres saison par saison, clôtures, terrasses, objets du jardin et poissons de bassin, dessinés par la vue maison."
+    fr: "Arbres saison par saison, clôtures, terrasses, objets et poissons de bassin, dessinés par la vue maison."
 
 - slug: catalog-editor
   nom: Éditeur de catalogues

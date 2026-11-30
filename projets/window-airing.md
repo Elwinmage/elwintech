@@ -56,9 +56,22 @@ après plusieurs jours sans chauffer.
 Un logement sans sonde de température extérieure utilise une entité `weather`
 — Met.no, par exemple — comme source extérieure.
 
+## Quelle fenêtre ?
+
+Une alerte concerne une pièce, mais c'est une fenêtre qu'il faut aller fermer.
+En plus de l'événement, qui disparaît une fois émis, l'intégration garde la
+liste des fenêtres concernées comme **état** : toutes celles qui sont ouvertes
+en été, seulement celles qui ont dépassé leur durée en hiver. Une carte peut
+donc montrer la bonne fenêtre, même après un rechargement de la page.
+
 ## Dans la vue de la maison
 
-Les fenêtres sont dessinées et s'ouvrent dans
-[House View]({{ '/projets/house-view/' | relative_url }}).
+[House View]({{ '/projets/house-view/' | relative_url }}) lit cette liste : la
+fenêtre à refermer clignote en rouge, sous un pictogramme de fenêtre ouverte —
+un nuage de pluie pour une fenêtre ouverte sous la pluie. Un clic sur le
+pictogramme ouvre le capteur de la pièce, avec ses raisons et ses températures.
 
-<img class="et-capture" src="{{ '/assets/images/house-view/anim-fenetres.webp' | relative_url }}" alt="Des fenêtres qui s'ouvrent dans la vue 3D de la maison" width="420">
+<img class="et-capture" src="{{ '/assets/images/house-view/anim-aeration.webp' | relative_url }}" alt="Dans la vue 3D de la maison, une fenêtre restée ouverte clignote en rouge sous un pictogramme" width="440">
+
+Ces alertes ne sont pas comptées avec les alarmes de la maison : une fenêtre à
+refermer n'est ni une fuite ni de la fumée.

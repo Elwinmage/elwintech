@@ -55,6 +55,10 @@ s'il a une icône. Rien à régénérer, sauf l'icône elle-même.
 = utilisé tous les jours, même en 0.x ; `en-cours` = le code existe mais n'est
 pas en service ; `idee` = pas encore de code publiable.
 
+**Retirer un projet** : supprimer son entrée, puis `git rm` de sa page s'il en
+avait une. Le script de contrôle refuse une page de `projets/` vers laquelle
+plus aucun projet ne pointe : elle resterait dans le menu.
+
 Pour lui donner une page : un fichier dans `projets/`, avec dans l'en-tête
 `layout: default`, `parent: <titre de la page de pôle>` et un `permalink` qui
 correspond au champ `page`.

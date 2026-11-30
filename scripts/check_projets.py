@@ -14,6 +14,8 @@ What it refuses:
   * an `icone` or a page image that is not in assets/
   * a `liens` entry that is not the slug of another project
   * an internal `page` with no file carrying that permalink
+  * a page of projets/ that no project points at: it would stay in the menu
+    after its project was removed from _data/projets.yml
   * a pôle declared in _data/poles.yml with no page of its own
   * a language key missing from a `resume` map
 """
@@ -36,6 +38,7 @@ REQUIRED = {"slug", "nom", "poles", "statut", "resume"}
 PAGE_GLOBS = ("index.md", "poles/*.md", "projets/*.md", "??/**/*.md")
 
 errors: list[str] = []
+leftovers: list[str] = []  # unpublished pages waiting for a `git rm`
 
 
 def fail(msg: str) -> None:
@@ -65,6 +68,11 @@ def check_pages() -> set[str]:
     for path in pages():
         rel = path.relative_to(ROOT)
         fm = front_matter(path)
+        if fm.get("published") is False:
+            # Left behind on purpose: an archive cannot delete a file, so a
+            # removed page is unpublished until it is deleted for good.
+            leftovers.append(str(rel))
+            continue
         if not fm.get("layout"):
             fail(f"{rel}: pas de `layout` dans l'en-tête (la page sortirait nue)")
         if fm.get("permalink"):
@@ -139,6 +147,16 @@ def main() -> int:
             if lien not in slugs:
                 fail(f"projet {slug}: lien vers un projet inconnu {lien!r}")
 
+    # A page nobody points at any more: its project left the data, the page did not.
+    referenced = {projet.get("page") for projet in projets}
+    for path in sorted((ROOT / "projets").glob("*.md")):
+        fm = front_matter(path)
+        if fm.get("published") is False:
+            continue
+        if fm.get("permalink") not in referenced:
+            rel = path.relative_to(ROOT)
+            fail(f"{rel}: aucun projet ne pointe vers cette page (à supprimer : git rm {rel})")
+
     # A pôle with no project renders an empty table: worth saying, not fatal.
     for pole in poles:
         if not any(pole["id"] in (p.get("poles") or []) for p in projets):
@@ -150,7 +168,10 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"OK : {len(projets)} projets, {len(poles)} pôles, {len(codes)} langue(s), {len(pages())} pages")
+    published = len(pages()) - len(leftovers)
+    print(f"OK : {len(projets)} projets, {len(poles)} pôles, {len(codes)} langue(s), {published} pages")
+    if leftovers:
+        print(f"note: pages dépubliées à supprimer : git rm {' '.join(leftovers)}", file=sys.stderr)
     return 0
 
 

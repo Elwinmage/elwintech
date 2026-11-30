@@ -49,6 +49,9 @@ configuration, pas un travail de retouche d'image.
   au mur.
 - **Les alarmes**, détectées toutes seules — fumée, gaz, fuite d'eau,
   intrusion : la pièce concernée affiche une cloche rouge.
+- **Les fenêtres à refermer**, avec
+  [Window Airing]({{ '/projets/window-airing/' | relative_url }}) : celle qui
+  est restée ouverte trop longtemps clignote en rouge, sous un pictogramme.
 - **Un aquarium**, celui de [ReefTank]({{ '/poles/aquarium/' | relative_url }}),
   montré en direct sur un rectangle à la taille de la cuve.
 
@@ -60,7 +63,7 @@ Volets, portes, fenêtres, portes de garage, aspirateur qui parcourt les
 pièces, robot de piscine, arrosage goutte-à-goutte et arroseurs rotatifs,
 bassin avec ses poissons et sa cascade.
 
-{% include galerie.html dossier="house-view" images="anim-saisons.webp|Un arbre au fil des saisons;anim-fenetres.webp|Fenêtres qui s'ouvrent;anim-volets.webp|Volets roulants;anim-arrosage.webp|Arroseurs : secteur arrosé et jet animé;aspirateur.jpg|L'aspirateur : pièce en cours et avancement;etang.jpg|Un bassin, son île et ses carpes" %}
+{% include galerie.html dossier="house-view" images="anim-saisons.webp|Un arbre au fil des saisons;anim-fenetres.webp|Fenêtres qui s'ouvrent;anim-volets.webp|Volets roulants;anim-aeration.webp|Une fenêtre à refermer, signalée par Window Airing;anim-arrosage.webp|Arroseurs : secteur arrosé et jet animé;aspirateur.jpg|L'aspirateur : pièce en cours et avancement;etang.jpg|Un bassin, son île et ses carpes" %}
 
 ## Sources de plan
 
@@ -91,5 +94,5 @@ avec l'intégration. Elle est masquée par défaut à l'installation.
 ## Catalogue
 
 Les arbres — jusqu'à quatre rendus par essence, un par saison —, les clôtures,
-les objets de jardin et les poissons de bassin viennent du catalogue
+les objets et les poissons de bassin viennent du catalogue
 [`house-catalog`]({{ '/projets/catalogues/' | relative_url }}).

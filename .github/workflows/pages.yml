@@ -2,9 +2,10 @@ name: pages
 
 # Build and publish the documentation site.
 #
-# `enablement: true` lets the action create the Pages site on first run, so
-# the repository does not have to be configured by hand beforehand. It also
-# switches the source to GitHub Actions, which is what this workflow needs.
+# Pages has to be switched on by hand once, in Settings > Pages, with "GitHub
+# Actions" as the source. The `enablement` option of configure-pages cannot do
+# it for us: creating a Pages site needs administration rights, which the
+# automatic GITHUB_TOKEN does not have whatever `permissions` says.
 
 on:
   push:
@@ -31,8 +32,6 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       # No --baseurl here: _config.yml already carries "/elwintech", and the
       # local preview has to agree with what is published.
       - name: Build

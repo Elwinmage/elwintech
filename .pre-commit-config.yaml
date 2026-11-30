@@ -18,4 +18,4 @@ repos:
         language: python
         additional_dependencies: [pyyaml]
         pass_filenames: false
-        files: ^(_data/.*\.yml|poles/.*\.md|projets/.*\.md|scripts/check_projets\.py)$
+        files: ^(_data/.*\.yml|index\.md|poles/.*\.md|projets/.*\.md|assets/(icones|images)/.*|scripts/check_projets\.py)$

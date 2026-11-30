@@ -1,5 +1,18 @@
 // Only what the theme does not already provide: the pôle grid of the home
-// page, the project tables and the status badges.
+// page, the project tables, the status badges, the galleries, the back links
+// and the project flower.
+
+// --- Back links -------------------------------------------------------------
+
+.et-retour {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+
+  a { text-decoration: none; }
+  span { margin: 0 0.35rem; color: $nav-child-link-color; }
+}
+
+// --- Home page: pôle cards --------------------------------------------------
 
 .et-grille {
   display: grid;
@@ -36,23 +49,82 @@
   .et-carte-texte { font-size: 0.78rem; color: $body-text-color; }
 
   .et-carte-pied {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
     margin-top: auto;
-    padding-top: 0.4rem;
+    padding-top: 0.5rem;
     font-size: 0.7rem;
     color: $nav-child-link-color;
+
+    img { width: 22px; height: 22px; border-radius: 50%; }
+    span { margin-left: auto; }
   }
 }
 
+// --- Project tables ---------------------------------------------------------
+
 table.et-projets {
-  td { vertical-align: top; }
+  td { vertical-align: middle; }
+
+  .et-col-icone {
+    width: 44px;
+    min-width: 44px;
+    padding-right: 0;
+
+    img { display: block; width: 44px; height: 44px; border-radius: 50%; }
+  }
+
+  .et-sans-icone {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border: 1px dashed $border-color;
+    border-radius: 50%;
+  }
 
   .et-col-statut { white-space: nowrap; }
 
-  code.et-depot {
-    font-size: 0.68rem;
-    color: $nav-child-link-color;
-    background: none;
-    padding: 0;
+  .et-depot {
+    text-decoration: none;
+
+    code {
+      font-size: 0.68rem;
+      color: $nav-child-link-color;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+  }
+
+  .et-doc { white-space: nowrap; font-size: 0.75rem; }
+}
+
+// On a phone the four columns do not fit: each project becomes a block, its
+// role on a line of its own, instead of a table to scroll sideways.
+@media (max-width: 36rem) {
+  table.et-projets {
+    display: block;
+    min-width: 0;
+
+    thead { display: none; }
+    tbody { display: block; }
+
+    tr {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) auto;
+      align-items: center;
+      padding: 0.5rem 0.25rem;
+      border-bottom: 1px solid $border-color;
+    }
+
+    td {
+      min-width: 0;
+      padding: 0.15rem 0.4rem;
+      border: 0 !important;
+    }
+
+    td:last-child { grid-column: 1 / -1; padding-top: 0.35rem; }
   }
 }
 
@@ -68,6 +140,92 @@ table.et-projets {
   color: $nav-child-link-color;
 }
 
+// --- Images -----------------------------------------------------------------
+
+.et-vitrine {
+  display: block;
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+}
+
+.et-galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 1.5rem;
+
+  figure { margin: 0; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid $border-color;
+    border-radius: 0.4rem;
+    background: $code-background-color;
+  }
+
+  figcaption {
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    color: $nav-child-link-color;
+  }
+}
+
+.et-galerie-large {
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  align-items: start;
+
+  // A tall picture next to a wide one must not set the height of the row.
+  img { max-height: 30rem; object-fit: contain; object-position: top; }
+}
+
+// Catalogue items: small, uncropped, on a neutral tile.
+.et-galerie-petite {
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 6.5rem;
+    padding: 0.4rem;
+    border: 1px solid $border-color;
+    border-radius: 0.4rem;
+    background: $code-background-color;
+  }
+
+  img {
+    width: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border: 0;
+    background: none;
+  }
+
+  figcaption { text-align: center; }
+}
+
+.et-capture {
+  display: block;
+  max-width: 100%;
+  margin: 1rem auto 1.5rem;
+  border: 1px solid $border-color;
+  border-radius: 0.5rem;
+}
+
+.et-note-capture {
+  margin-top: -1rem;
+  font-size: 0.7rem;
+  text-align: center;
+  color: $nav-child-link-color;
+}
+
+// --- Language selector ------------------------------------------------------
+
 .et-langues {
   display: flex;
   gap: 0.4rem;
@@ -82,4 +240,221 @@ table.et-projets {
   }
 
   .et-langue-active { border-color: $link-color; color: $link-color; }
+}
+
+// --- Project flower ---------------------------------------------------------
+// Ported from the reeftank site. .eco-text is absolute and must resolve
+// against .eco-flower, so .eco-petal stays static and holds neither transform
+// nor opacity: the petals are placed with margins, and effects apply to the
+// image and the pseudo-element. Positions come from one angle per petal.
+
+.eco-flower {
+  --w: 18%;
+  --r: 36%;
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: min(100%, 34rem);
+  aspect-ratio: 1;
+  margin: 1.5rem auto 2rem;
+}
+
+// White label text sits on these: keep a contrast of at least 4.5:1.
+.eco-affichage { --c: #0f7f47; }
+.eco-integration { --c: #1e6bb8; }
+.eco-infrastructure { --c: #a86a00; }
+.eco-contenu { --c: #c8431f; }
+.eco-materiel { --c: #6b4fa0; }
+
+.main-content .eco-petal {
+  --x: calc(50% + var(--r) * sin(var(--a)));
+  --y: calc(50% - var(--r) * cos(var(--a)));
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  display: block;
+  width: var(--w);
+  margin-left: calc(var(--x) - var(--w) / 2);
+  margin-top: calc(var(--y) - var(--w) / 2);
+  color: inherit;
+  text-decoration: none;
+  background-image: none;
+}
+
+.eco-petal::before {
+  content: "";
+  position: absolute;
+  left: 39.5%;
+  top: 3%;
+  width: 21%;
+  height: 47%;
+  border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
+  background: var(--c);
+  opacity: 0.16;
+  transform: rotate(var(--a));
+  transform-origin: 50% 100%;
+  transition: opacity 0.2s ease;
+}
+
+.eco-petal img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--c);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+// A pill over the bottom of the icon: below it, the top petal would run
+// under the central disc. The icons look alike, so the label stays visible.
+.eco-name {
+  position: relative;
+  z-index: 2;
+  left: 50%;
+  display: block;
+  width: max-content;
+  margin-top: -0.65rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  background: var(--c);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.eco-center,
+.eco-text {
+  position: absolute;
+  inset: 26%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1rem;
+  border-radius: 50%;
+  background: $body-background-color;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  color: $body-text-color;
+}
+
+.eco-center {
+  z-index: 3;
+  border: 1px solid $border-color;
+  box-shadow: 0 2px 12px rgba(17, 53, 42, 0.12);
+
+  strong { font-size: 1.35rem; color: $body-heading-color; }
+}
+
+.eco-text {
+  z-index: 4;
+  border: 2px solid var(--c);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+
+  strong { font-size: 0.8rem; color: var(--c); word-break: break-word; }
+}
+
+.eco-petal:is(:hover, :focus-visible, .is-active) .eco-text {
+  opacity: 1;
+  visibility: visible;
+}
+
+.eco-petal:is(:hover, :focus-visible, .is-active) img { transform: scale(1.14); }
+
+.eco-petal:is(:hover, :focus-visible, .is-active, .is-linked)::before { opacity: 0.34; }
+
+.eco-petal:focus-visible { outline: none; }
+
+.eco-petal:focus-visible img {
+  outline: 3px solid $link-color;
+  outline-offset: 5px;
+}
+
+// Dim everything that is neither the current petal nor related to it.
+.eco-flower:has(.eco-petal:is(:hover, :focus-visible, .is-active))
+  .eco-petal:not(:hover, :focus-visible, .is-active, .is-linked)
+  :is(img, .eco-name) {
+  opacity: 0.35;
+}
+
+.eco-flower:has(.eco-petal:is(:hover, :focus-visible, .is-active))
+  .eco-petal:not(:hover, :focus-visible, .is-active, .is-linked)::before {
+  opacity: 0.06;
+}
+
+.main-content .eco-open {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 67%;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  background: $link-color;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  text-decoration: none;
+  background-image: none;
+  transform: translateX(-50%);
+}
+
+.eco-open[hidden] { display: none; }
+
+// Too small to read inside the disc: the text moves under the flower, in
+// space reserved by the bottom margin.
+@media (max-width: 36rem) {
+  .eco-flower { margin-bottom: 9.5rem; }
+
+  .eco-center {
+    padding: 0.5rem;
+
+    span { display: none; }
+    strong { font-size: 1.1rem; }
+  }
+
+  .eco-name { font-size: 0.625rem; }
+
+  .eco-flower::after,
+  .eco-text {
+    position: absolute;
+    inset: calc(100% + 0.5rem) 0 auto;
+    min-height: 8rem;
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .eco-flower::after {
+    content: attr(data-hint);
+    min-height: 0;
+    color: $nav-child-link-color;
+  }
+
+  .eco-text { justify-content: flex-start; }
+
+  .main-content .eco-open { top: calc(100% + 6.25rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-petal::before,
+  .eco-petal img,
+  .eco-name,
+  .eco-text {
+    transition: none;
+  }
 }

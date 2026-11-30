@@ -5,12 +5,24 @@ The home page grid: one card per pôle, from _data/poles.yml.
 {%- assign poles = site.data.poles | sort: "ordre" -%}
 <div class="et-grille">
 {%- for pole in poles -%}
-  {%- assign n = site.data.projets | where: "pole", pole.id | size -%}
+  {%- assign n = 0 -%}
+  {%- for p in site.data.projets -%}
+    {%- if p.poles contains pole.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
   <a class="et-carte" href="{{ pole.page | relative_url }}">
     <span class="et-carte-icone" aria-hidden="true">{{ pole.icone }}</span>
     <span class="et-carte-titre">{{ pole.nom }}{% if pole.marque %} <em>{{ pole.marque }}</em>{% endif %}</span>
     <span class="et-carte-texte">{{ pole.resume[lang] }}</span>
-    <span class="et-carte-pied">{{ n }} projet{% if n > 1 %}s{% endif %}</span>
+    <span class="et-carte-pied">
+      {%- assign vus = 0 -%}
+      {%- for p in site.data.projets -%}
+        {%- if p.poles contains pole.id and p.icone and vus < 6 -%}
+          <img src="{{ '/assets/icones/' | append: p.icone | relative_url }}" width="22" height="22" alt="" loading="lazy">
+          {%- assign vus = vus | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <span>{{ n }} projet{% if n > 1 %}s{% endif %}</span>
+    </span>
   </a>
 {%- endfor -%}
 </div>

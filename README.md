@@ -14,11 +14,15 @@ autres langues.
 | `poles/` | Une page par pôle (aquarium, maison, eau, entretien, infrastructure, catalogues, matériel) |
 | `projets/` | Une page par projet qui en mérite une |
 | `_data/poles.yml` | Les pôles : nom, icône, ordre, résumé |
-| `_data/projets.yml` | **La source unique** : tous les projets, leur pôle, leur état, leur résumé |
+| `_data/projets.yml` | **La source unique** : tous les projets, leurs pôles, leur état, leur résumé |
 | `_data/langues.yml` | Les langues publiées |
-| `_includes/` | Le rendu des tableaux de projets, des cartes de pôle, des pastilles d'état |
-| `_sass/` | Le thème de couleurs et le peu de CSS maison |
-| `scripts/check_projets.py` | Les contrôles repris par le pre-commit et la CI |
+| `_includes/` | Tableaux de projets, cartes de pôle, fleur, galeries, liens de retour |
+| `_sass/` | Le thème de couleurs et le CSS maison |
+| `assets/icones/` | Une vignette ronde par projet — **générée**, voir plus bas |
+| `assets/images/` | Les images reprises des dépôts et les captures des cartes — **générées** |
+| `scripts/check_projets.py` | Les contrôles repris par le pre-commit |
+| `scripts/recup_assets.py` | Recopie icônes et images depuis les dépôts des projets |
+| `scripts/captures/` | Produit les captures des cartes, avec des données de démonstration |
 
 Le thème est [just-the-docs](https://just-the-docs.github.io/just-the-docs/),
 tiré en `remote_theme` : sommaire latéral et recherche intégrée, ce que le
@@ -31,21 +35,75 @@ Une seule entrée dans `_data/projets.yml` :
 ```yaml
 - slug: ha-mon-projet
   nom: Mon projet
-  pole: maison            # un id de _data/poles.yml
+  poles: [maison]         # un ou plusieurs ids de _data/poles.yml, le premier est le principal
   depot: ha-mon-projet    # ~ s'il n'y a pas encore de dépôt
-  statut: en-cours        # publie | en-cours | idee
+  statut: publie          # publie | en-cours | idee
   magasin: false          # true s'il est dans le catalogue du Marketplace
+  icone: ha-mon-projet.webp   # ~ sans icône ; le fichier vient de recup_assets.py
+  famille: integration    # couleur du pétale : affichage | integration | infrastructure | contenu | materiel
+  liens: []               # les projets avec lesquels il travaille (allumés ensemble dans la fleur)
   page: ~                 # /projets/mon-projet/ s'il a une page dédiée
   externe: ~              # documentation hébergée ailleurs
   resume:
     fr: "Une phrase, ce que ça fait."
 ```
 
-Il apparaît aussitôt dans le tableau de son pôle. Rien à régénérer.
+Il apparaît aussitôt dans le tableau de chacun de ses pôles, et dans leur fleur
+s'il a une icône. Rien à régénérer, sauf l'icône elle-même.
 
-Pour lui donner une page : un fichier dans `projets/`, avec
-`parent: <titre de la page de pôle>` et un `permalink` qui correspond au champ
-`page`. `scripts/check_projets.py` refuse une référence qui ne mène nulle part.
+**Les états** disent si le projet sert, pas son numéro de version : `publie`
+= utilisé tous les jours, même en 0.x ; `en-cours` = le code existe mais n'est
+pas en service ; `idee` = pas encore de code publiable.
+
+Pour lui donner une page : un fichier dans `projets/`, avec dans l'en-tête
+`layout: default`, `parent: <titre de la page de pôle>` et un `permalink` qui
+correspond au champ `page`.
+
+> **`layout: default` est obligatoire sur chaque page.** Jekyll n'a pas de
+> gabarit par défaut : sans cette ligne, la page est publiée nue, sans menu ni
+> style. `scripts/check_projets.py` le refuse.
+
+## Icônes et images
+
+Elles viennent des dépôts des projets et sont **recopiées** ici, pour qu'une
+image renommée là-bas ne casse pas une page ici. Depuis le dossier qui contient
+tous les dépôts côte à côte :
+
+```bash
+python3 elwintech/scripts/recup_assets.py
+```
+
+- **Icônes** : pour chaque projet qui déclare une `icone`, le script prend
+  `<depot>/icon.png`, ou à défaut le `brand/icon.png` de l'intégration, et en
+  fait une vignette ronde — la même recette que `gen_flower.py` du site
+  `reeftank`.
+- **Images** : la liste est la table `IMAGES` en tête du script
+  (dépôt, fichier source, destination, largeur maximale).
+
+Dans une page :
+
+```liquid
+{% include galerie.html dossier="house-view" images="a.jpg|Légende A;b.webp|Légende B" %}
+{% include galerie.html taille="petite" dossier="catalogues/house" images="chene.webp|Chêne" %}
+{% include fleur.html pole="aquarium" titre="ReefTech" texte="…" %}
+```
+
+## Captures des cartes
+
+Quand un dépôt n'a pas de capture d'écran, `scripts/captures/capture.py` en
+fabrique : il charge le vrai bundle de la carte dans une page vide, remplace
+les quelques éléments de Home Assistant qu'elle utilise (`stubs.js`) et lui
+donne un `hass` inventé (`mock-<carte>.js`). C'est la vraie carte, avec des
+données de démonstration — aucune machine, aucune adresse réelle.
+
+```bash
+npm install --prefix elwintech/scripts/captures          # une fois
+pip install playwright && playwright install chromium    # une fois
+python3 elwintech/scripts/captures/capture.py            # toutes, ou : capture.py vpn-monitor
+```
+
+`ha-host-agent` et `ha-vpn-monitor-component` ne committent pas leur bundle :
+lancer `npm ci && npm run build` dans leur dossier `card/` avant.
 
 ## Ajouter une langue
 

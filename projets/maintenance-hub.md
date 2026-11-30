@@ -1,10 +1,13 @@
 ---
 title: Maintenance Hub
+layout: default
 parent: Entretien
 nav_order: 1
 permalink: /projets/maintenance-hub/
 lang: fr
 ---
+
+{% include retour.html %}
 
 # Maintenance Hub
 {: .no_toc }
@@ -14,6 +17,11 @@ Les tâches d'entretien de la maison, par lieu et par équipement.
 
 `ha-maintenance-hub` · domaine `maintenance_hub` · [dépôt GitHub](https://github.com/Elwinmage/ha-maintenance-hub)
 
+<img class="et-capture" src="{{ '/assets/images/captures/maintenance-hub.png' | relative_url }}" alt="La carte Maintenance Hub : les tâches groupées par équipement, avec leur échéance" width="560">
+
+Carte réelle, données de démonstration.
+{: .et-note-capture }
+
 ## Le principe
 
 Trois niveaux : un **lieu** que l'on nomme soi-même (maison principale,
@@ -21,22 +29,34 @@ résidence secondaire, piscine), un **équipement** — appareil connu de Home
 Assistant ou simple ligne saisie à la main —, et ses **tâches**, chacune avec
 sa fréquence.
 
-Une tâche peut être saisonnière plutôt que périodique : certaines choses se
-font à l'ouverture de la piscine ou avant l'hiver, pas tous les 90 jours.
-Celles qui relèvent d'une obligation réglementaire sont signalées comme telles.
+Une tâche est glissante — « toutes les deux semaines depuis la dernière
+fois » — ou saisonnière — « chaque année le 15 octobre » : l'hivernage ou
+l'entretien de la chaudière ne se font pas tous les 90 jours. Celles qui
+relèvent d'une obligation réglementaire sont signalées comme telles.
 
-## Dans le tableau de bord
+## Dans Home Assistant
 
-Une entité liste par lieu, et une carte qui affiche l'état de chaque tâche,
-permet de la cocher, de changer son intervalle ou de reporter une échéance.
-Cette carte montre aussi les tâches d'entretien de l'aquarium : une seule vue
-pour tout ce qui est à faire.
+- **Un capteur par tâche**, dont l'état est l'échéance : un simple déclencheur
+  horaire suffit pour automatiser dessus.
+- **Une liste de tâches par lieu**, avec ce qui arrive bientôt ; cocher une
+  ligne enregistre l'entretien.
+- **Une carte**, servie par l'intégration, qui affiche l'état de chaque tâche
+  et permet de la valider, de changer son intervalle ou de couper ses rappels.
+  Elle montre aussi les tâches de l'aquarium : une seule vue pour tout ce qui
+  est à faire.
+
+Trois services — `reset`, `set_frequency`, `set_notify` — permettent le reste :
+valider un entretien depuis une étiquette NFC collée sur la pompe, par exemple.
 
 ## Catalogue
 
-Les équipements du commerce et leurs tâches d'entretien habituelles viennent du
-catalogue [`reeftech-catalog`]({{ '/poles/catalogues/' | relative_url }}),
-téléchargé par l'intégration.
+Une quarantaine de types d'équipement et plus d'une centaine de tâches prêtes
+à l'emploi — pompe de piscine, électrolyseur, pompe à chaleur, chaudière,
+climatiseur, détecteurs de fumée, arrosage — viennent du catalogue
+[`reeftech-catalog`]({{ '/projets/catalogues/' | relative_url }}), téléchargé
+et tenu à jour par l'intégration.
+
+{% include galerie.html dossier="catalogues" taille="petite" images="reeftech/pompe-de-brassage.webp|Pompe;reeftech/chauffage.webp|Chauffage;reeftech/sterilisateur-uv.webp|Stérilisateur UV;reeftech/ecumeur.webp|Écumeur" %}
 
 ## Code partagé
 

@@ -1,0 +1,14 @@
+{%- comment -%}
+Back link at the top of a page: to the home page from a pôle, to its pôle
+from a project page (found through the `parent` title of the front matter).
+{%- endcomment -%}
+{%- assign pole = site.data.poles | where: "nom", page.parent | first -%}
+<p class="et-retour">
+  {%- if pole -%}
+  <a href="{{ '/' | relative_url }}">← Accueil</a>
+  <span aria-hidden="true">·</span>
+  <a href="{{ pole.page | relative_url }}">← {{ pole.icone }} {{ pole.nom }}</a>
+  {%- else -%}
+  <a href="{{ '/' | relative_url }}">← Accueil</a>
+  {%- endif -%}
+</p>

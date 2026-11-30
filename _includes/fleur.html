@@ -1,0 +1,87 @@
+{%- comment -%}
+Interactive flower of the projects of one pôle, read from _data/projets.yml.
+Usage: {% include fleur.html pole="aquarium" titre="ReefTech" texte="…" %}
+
+Same design as the flower of the reeftank site, but nothing is generated: the
+petals are the projects of the pôle that have an icon, in file order, and
+their position is worked out by the browser (CSS sin/cos) from one angle.
+Works with CSS alone; the script only lights related projects and handles the
+two-step tap on touch screens. Styles live in _sass/custom/custom.scss.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign petales = "" | split: "" -%}
+{%- for p in site.data.projets -%}
+  {%- if p.poles contains include.pole and p.icone -%}
+    {%- assign petales = petales | push: p -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign n = petales | size -%}
+<nav class="eco-flower" aria-label="Projets {{ include.titre }}" data-open="Ouvrir le projet" data-hint="{{ include.texte | escape }}">
+  <div class="eco-center">
+    <strong>{{ include.titre }}</strong>
+    <span>{{ include.texte }}</span>
+  </div>
+  {%- for p in petales -%}
+    {%- assign angle = forloop.index0 | times: 360.0 | divided_by: n | round: 2 -%}
+    {%- assign lien = "https://github.com/Elwinmage/" | append: p.depot -%}
+    {%- if p.page -%}{%- assign lien = p.page | relative_url -%}{%- endif -%}
+  <a class="eco-petal eco-{{ p.famille | default: 'integration' }}" href="{{ lien }}" data-repo="{{ p.slug }}" data-links="{{ p.liens | join: ' ' }}" style="--a:{{ angle }}deg">
+    <img src="{{ '/assets/icones/' | append: p.icone | relative_url }}" width="192" height="192" alt="" loading="lazy">
+    <span class="eco-name">{{ p.etiquette | default: p.nom }}</span>
+    <span class="eco-text"><strong>{{ p.depot | default: p.slug }}</strong><span>{{ p.resume[lang] }}</span></span>
+  </a>
+  {%- endfor -%}
+</nav>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".eco-flower").forEach(function (flower) {
+      var petals = Array.prototype.slice.call(flower.querySelectorAll(".eco-petal"));
+      var touch = window.matchMedia("(hover: none)");
+      var active = null;
+
+      var open = document.createElement("a");
+      open.className = "eco-open";
+      open.textContent = flower.dataset.open + " →";
+      open.hidden = true;
+      flower.appendChild(open);
+
+      // Light the petals related to the given one; null clears them.
+      function light(petal) {
+        var links = petal ? petal.dataset.links.split(" ") : [];
+        petals.forEach(function (other) {
+          other.classList.toggle("is-linked", links.indexOf(other.dataset.repo) !== -1);
+        });
+      }
+
+      function select(petal) {
+        if (active) active.classList.remove("is-active");
+        active = petal;
+        if (petal) {
+          petal.classList.add("is-active");
+          open.href = petal.href;
+        }
+        open.hidden = !petal;
+        light(petal);
+      }
+
+      petals.forEach(function (petal) {
+        petal.addEventListener("mouseenter", function () { light(petal); });
+        petal.addEventListener("focus", function () { light(petal); });
+        petal.addEventListener("mouseleave", function () { light(active); });
+        petal.addEventListener("blur", function () { light(active); });
+
+        // Touch screens have no hover: the first tap shows the text, and the
+        // button or a second tap on the same petal follows the link.
+        petal.addEventListener("click", function (event) {
+          if (!touch.matches || petal === active) return;
+          event.preventDefault();
+          select(petal);
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (active && !flower.contains(event.target)) select(null);
+      });
+    });
+  });
+</script>

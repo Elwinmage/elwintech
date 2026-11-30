@@ -23,7 +23,7 @@
   ordre: 30
   page: /poles/eau/
   resume:
-    fr: "Piscine, puits et arrosage : traitement, bâche, pompes, pression du réseau et circuits d'arrosage du jardin."
+    fr: "Piscine et puits : couverture du bassin vue par la caméra, pompe et pression du puits, mesure de l'eau."
 
 - id: entretien
   nom: Entretien
@@ -55,4 +55,4 @@
   ordre: 70
   page: /poles/materiel/
   resume:
-    fr: "Cartes électroniques, ponts matériels et appareils du commerce rendus locaux : relais, Modbus, mesures, détournements de firmware."
+    fr: "Cartes électroniques, ponts matériels et appareils du commerce rendus locaux : relais, Modbus, mesures, firmware remplacé."

@@ -1,15 +1,18 @@
 ---
 title: Eau extérieure
+layout: default
 nav_order: 30
 has_children: true
 permalink: /poles/eau/
 lang: fr
 ---
 
+{% include retour.html %}
+
 # Eau extérieure
 {: .no_toc }
 
-Piscine, puits, arrosage : l'eau qui circule dehors.
+Piscine et puits : l'eau qui circule dehors.
 {: .fs-5 .fw-300 }
 
 Ces projets partagent les mêmes contraintes : du matériel bon marché à faire

@@ -1,10 +1,13 @@
 ---
 title: VPN Monitor
+layout: default
 parent: Infrastructure
 nav_order: 2
 permalink: /projets/vpn-monitor/
 lang: fr
 ---
+
+{% include retour.html %}
 
 # VPN Monitor
 {: .no_toc }
@@ -12,20 +15,28 @@ lang: fr
 Qui est connecté au VPN, depuis quand, et avec quel trafic.
 {: .fs-5 .fw-300 }
 
-`ha-vpn-monitor-component` · domaine `vpn_monitor`
+`ha-vpn-monitor-component` · domaine `vpn_monitor` · [dépôt GitHub](https://github.com/Elwinmage/ha-vpn-monitor-component)
 
-## Ce que ça fait
+<img class="et-capture" src="{{ '/assets/images/captures/vpn-monitor.png' | relative_url }}" alt="La carte VPN Monitor : les pairs d'un serveur, connectés ou non, avec leur trafic" width="560">
 
-Une entité par client déclaré : connecté ou non, dernière poignée de main,
-volumes échangés, adresse utilisée. De quoi voir d'un coup d'œil qu'un accès
-distant est bien monté, ou qu'un client ne s'est pas reconnecté depuis des
-semaines.
+Carte réelle, données de démonstration.
+{: .et-note-capture }
 
-## Deux sources
+## Serveurs pris en charge
 
-| Serveur | Accès |
-|:---|:---|
-| WireGuard | Par l'API de WGDashboard |
-| OpenVPN | Par l'interface de gestion du serveur |
+| Connecteur | Ce qu'il lit | Ce qu'il sait aussi faire |
+|:---|:---|:---|
+| **WireGuard**, par WGDashboard | Tous les pairs, connectés ou non | Démarrer et arrêter une interface, bloquer un pair, remettre ses compteurs à zéro, mesurer le débit instantané |
+| **OpenVPN**, interface de gestion | Les clients connectés | Déconnecter un client |
+| **OpenVPN**, fichier d'état | Les clients connectés | — |
 
-Une carte dédiée présente les clients regroupés par serveur.
+Les entités ne sont créées que pour ce qu'un connecteur sait réellement faire :
+un fichier d'état donne des capteurs, et rien qui prétende agir sur le serveur.
+
+## Appareils et entités
+
+Trois niveaux : le serveur, ses tunnels, leurs pairs. Pour chaque pair :
+connecté ou non, depuis quand, volumes reçus et envoyés, adresse publique, et
+un interrupteur d'accès quand le serveur le permet.
+
+Une entrée par serveur ; une même carte peut en afficher plusieurs.

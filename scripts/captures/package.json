@@ -1,0 +1,8 @@
+{
+  "name": "elwintech-captures",
+  "private": true,
+  "description": "Icon paths for the card screenshots of the documentation site",
+  "dependencies": {
+    "@mdi/js": "*"
+  }
+}

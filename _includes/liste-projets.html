@@ -2,33 +2,45 @@
 Table of every project of one pôle, read from _data/projets.yml.
 Usage: {% include liste-projets.html pole="maison" %}
 
-Emitted as HTML rather than a markdown table: cells hold links and badges,
-and the theme styles a bare <table> the same way either way.
+Emitted as HTML rather than a markdown table: cells hold icons, links and
+badges, and the theme styles a bare <table> the same way either way.
+A project listed in several pôles shows up in each of them.
 {%- endcomment -%}
 {%- assign lang = page.lang | default: site.lang -%}
-{%- assign projets = site.data.projets | where: "pole", include.pole -%}
+<div class="table-wrapper">
 <table class="et-projets">
   <thead>
-    <tr><th>Projet</th><th>État</th><th>Rôle</th></tr>
+    <tr><th colspan="2">Projet</th><th>État</th><th>Rôle</th></tr>
   </thead>
   <tbody>
-  {%- for p in projets -%}
-    {%- assign lien = "" -%}
-    {%- if p.page -%}{%- assign lien = p.page | relative_url -%}
-    {%- elsif p.externe -%}{%- assign lien = p.externe -%}
-    {%- elsif p.depot -%}{%- assign lien = "https://github.com/Elwinmage/" | append: p.depot -%}
-    {%- endif -%}
+  {%- for p in site.data.projets -%}
+    {%- unless p.poles contains include.pole -%}{%- continue -%}{%- endunless -%}
+    {%- assign depot_url = "" -%}
+    {%- if p.depot -%}{%- assign depot_url = "https://github.com/Elwinmage/" | append: p.depot -%}{%- endif -%}
+    {%- assign lien = depot_url -%}
+    {%- if p.page -%}{%- assign lien = p.page | relative_url -%}{%- endif -%}
     <tr>
+      <td class="et-col-icone">
+        {%- if p.icone -%}
+        <img src="{{ '/assets/icones/' | append: p.icone | relative_url }}" width="44" height="44" alt="" loading="lazy">
+        {%- else -%}
+        <span class="et-sans-icone" aria-hidden="true"></span>
+        {%- endif -%}
+      </td>
       <td>
-        {% if lien != "" %}<a href="{{ lien }}">{{ p.nom }}</a>{% else %}{{ p.nom }}{% endif %}
-        {%- if p.depot %}<br><code class="et-depot">{{ p.depot }}</code>{% endif -%}
+        {% if lien != "" %}<a href="{{ lien }}"><strong>{{ p.nom }}</strong></a>{% else %}<strong>{{ p.nom }}</strong>{% endif %}
+        {%- if p.depot %}<br><a class="et-depot" href="{{ depot_url }}"><code>{{ p.depot }}</code></a>{% endif -%}
       </td>
       <td class="et-col-statut">
         {% include statut.html statut=p.statut %}
         {%- if p.magasin %}<br><span class="et-magasin" title="Présent dans le catalogue du Marketplace Home Assistant">Marketplace</span>{% endif -%}
       </td>
-      <td>{{ p.resume[lang] }}</td>
+      <td>
+        {{ p.resume[lang] }}
+        {%- if p.externe %} <a class="et-doc" href="{{ p.externe }}">Documentation&nbsp;↗</a>{% endif -%}
+      </td>
     </tr>
   {%- endfor -%}
   </tbody>
 </table>
+</div>

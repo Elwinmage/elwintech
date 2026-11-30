@@ -17,6 +17,8 @@ font tourner le reste. Chaque projet s'installe seul ; ils sont conçus pour
 fonctionner ensemble.
 {: .fs-5 .fw-300 }
 
+<img class="et-vitrine" src="{{ '/assets/images/house-view/vitrine.jpg' | relative_url }}" alt="Une maison et son terrain en vue 3D dans Home Assistant">
+
 [Parcourir les pôles](#les-poles){: .btn .btn-primary .mr-2 }
 [Voir sur GitHub](https://github.com/Elwinmage){: .btn }
 
@@ -79,8 +81,8 @@ dépôt personnalisé, avec l'adresse GitHub indiquée sur leur page.
 
 | Pastille | Ce que ça veut dire |
 |:---|:---|
-| ✅ publié | Utilisable aujourd'hui, installé chez moi et versionné |
-| 🚧 en développement | Le code existe et tourne, mais il bouge encore |
+| ✅ publié | Utilisé chez moi tous les jours et versionné, quel que soit son numéro de version |
+| 🚧 en développement | Le code existe, mais il n'est pas encore en service |
 | 💡 à l'étude | Le besoin est posé, pas encore de code publiable |
 
 Cette légende parle des **projets**. À l'intérieur de chaque projet, la

@@ -1,10 +1,13 @@
 ---
 title: Aquarium récifal
+layout: default
 nav_order: 10
 has_children: false
 permalink: /poles/aquarium/
 lang: fr
 ---
+
+{% include retour.html %}
 
 # Aquarium récifal
 {: .no_toc }
@@ -13,9 +16,17 @@ L'écosystème **ReefTech** : piloter et entretenir un bac récifal depuis Home
 Assistant, sans dépendre du cloud des fabricants.
 {: .fs-5 .fw-300 }
 
-C'est le pôle le plus ancien et le plus complet. Les mécanismes mis au point
-ici — catalogues téléchargés, séparation intégration / blueprint, carte sans
-accès réseau — sont ceux que reprennent les autres pôles.
+{% include fleur.html pole="aquarium" titre="ReefTech" texte="Des projets qui s'emboîtent. Chacun fonctionne aussi seul." %}
+
+Survolez un pétale : son rôle s'affiche au centre, et les projets avec lesquels
+il travaille s'allument. C'est le pôle le plus ancien et le plus complet ; les
+mécanismes mis au point ici — catalogues téléchargés, séparation
+intégration / blueprint, carte sans accès réseau — sont ceux que reprennent
+les autres pôles.
+
+## En images
+
+{% include galerie.html dossier="aquarium" taille="large" images="vue-aquarium.webp|La vue aquarium : le bac, son vivant et ses mesures, dans un tableau de bord;entretien.png|L'entretien : ce qui est en retard, ce qui arrive, par équipement;distributeur.png|Le distributeur de nourriture : créneaux, portions, prochaine distribution;energy-backup.png|Energy Backup : qui est alimenté par la batterie pendant une coupure" %}
 
 ## Documentation détaillée
 

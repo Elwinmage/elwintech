@@ -184,6 +184,26 @@ La publication se fait par `.github/workflows/pages.yml` à chaque poussée sur
 `main`. Dans les réglages du dépôt, *Pages > Source* doit être réglé sur
 **GitHub Actions**.
 
+## Le lien vers ElwinTech dans les projets
+
+Chaque README de projet porte, sous son titre et dans sa langue, une ligne qui
+renvoie ici, avec le logo House View : « Fait partie d'ElwinTech — … » pour un
+projet hors ReefTech, et une seconde ligne sous « Fait partie de l'écosystème
+ReefTech » pour un projet ReefTech. Un script l'écrit dans les dépôts de
+`_data/projets.yml`, rangés à côté de celui-ci :
+
+```bash
+python3 scripts/reference_projets.py           # écrit la ligne dans tous les README
+python3 scripts/reference_projets.py --check   # dit lesquels ne sont plus à jour
+```
+
+Pour changer la phrase ou le logo, modifier le script et le relancer ; un
+nouveau projet reçoit sa ligne de la même façon. Quatre dépôts ReefTech
+génèrent leurs README (`scripts/gen_readme.py` de ha-reeftank-component,
+ha-reef-maintenance-component et ha-reef-blueprints, `scripts/make_readme.py`
+de reeftank-catalog) et portent une copie de la phrase : la changer là aussi,
+`--check` signale l'écart.
+
 ## Rapport avec le site `reeftank`
 
 Le pôle aquarium renvoie pour l'instant vers le site `reeftank`, qui garde ses

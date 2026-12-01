@@ -18,6 +18,8 @@ What it refuses:
     after its project was removed from _data/projets.yml
   * a pôle declared in _data/poles.yml with no page of its own
   * a language key missing from a `resume` map, or from the `noms` of a pôle
+  * a language of _data/langues.yml whose `drapeau` is not a file of
+    assets/drapeaux/
   * a language of _data/langues.yml without its _langues/<code>.yml, its block
     in _data/interface.yml, its `exclude` entries or its place in the workflow
   * a translated page that disagrees with its French original (`lang`,
@@ -137,6 +139,12 @@ def check_languages(langues: list[dict], poles: list[dict], french: dict[str, di
         elif keys(interface[code]) != reference:
             diff = sorted(reference ^ keys(interface[code]))
             fail(f"langue {code}: _data/interface.yml n'a pas les mêmes clés que {default} : {diff}")
+        # A picture, not an emoji: Windows shows flag emoji as two letters.
+        flag = str(lang.get("drapeau") or "")
+        if not re.fullmatch(r"[a-z]{2}", flag):
+            fail(f"langue {code}: `drapeau` doit être le nom d'un fichier de assets/drapeaux/ (fr, gb…), pas un émoji")
+        elif not (ROOT / "assets" / "drapeaux" / f"{flag}.svg").is_file():
+            fail(f"langue {code}: drapeau introuvable assets/drapeaux/{flag}.svg")
 
     for lang in others:
         code = lang["code"]

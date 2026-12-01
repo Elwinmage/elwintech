@@ -9,9 +9,11 @@
 # A page that is not translated yet falls back to the French one (404.html).
 #
 #   reeftank  page of the reeftank site in that language ("" = its home page)
+#   drapeau   file of assets/drapeaux/, without its extension. A picture and not
+#             an emoji: Windows has no flag emoji and shows two letters instead
 #
 # Adding a language:
-#   1. add an entry here
+#   1. add an entry here, and its flag in assets/drapeaux/ (4:3 SVG)
 #   2. add _langues/<code>.yml (copy one and translate it)
 #   3. add its block to _data/interface.yml, and its key to the `noms` and
 #      `resume` maps of _data/poles.yml and _data/projets.yml
@@ -21,42 +23,42 @@
 #   scripts/check_projets.py tells what is missing.
 - code: fr
   nom: Français
-  drapeau: "🇫🇷"
+  drapeau: fr
   prefixe: ""
   reeftank: "fr.html"
   defaut: true
 - code: en
   nom: English
-  drapeau: "🇬🇧"
+  drapeau: gb
   prefixe: "/en"
   reeftank: ""
 - code: es
   nom: Español
-  drapeau: "🇪🇸"
+  drapeau: es
   prefixe: "/es"
   reeftank: "es.html"
 - code: de
   nom: Deutsch
-  drapeau: "🇩🇪"
+  drapeau: de
   prefixe: "/de"
   reeftank: "de.html"
 - code: pl
   nom: Polski
-  drapeau: "🇵🇱"
+  drapeau: pl
   prefixe: "/pl"
   reeftank: "pl.html"
 - code: pt
   nom: Português
-  drapeau: "🇵🇹"
+  drapeau: pt
   prefixe: "/pt"
   reeftank: "pt.html"
 - code: it
   nom: Italiano
-  drapeau: "🇮🇹"
+  drapeau: it
   prefixe: "/it"
   reeftank: "it.html"
 - code: nl
   nom: Nederlands
-  drapeau: "🇳🇱"
+  drapeau: nl
   prefixe: "/nl"
   reeftank: ""

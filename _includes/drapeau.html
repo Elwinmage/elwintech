@@ -1,0 +1,7 @@
+{%- comment -%}
+Flag of a language, as a picture (flag emoji do not exist on Windows, which
+shows two letters instead). Decorative: the name of the language follows it.
+
+  {% include drapeau.html langue=l %}
+{%- endcomment -%}
+<img class="et-drapeau" src="{{ site.racine }}/assets/drapeaux/{{ include.langue.drapeau }}.svg" width="20" height="15" alt="">

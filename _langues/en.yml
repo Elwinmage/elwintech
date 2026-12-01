@@ -33,6 +33,7 @@ exclude:
   - projets/
   - assets/images/
   - assets/icones/
+  - assets/drapeaux/
   - es/
   - de/
   - pl/

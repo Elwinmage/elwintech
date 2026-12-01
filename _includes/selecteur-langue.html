@@ -9,9 +9,9 @@ Hidden while a single language is published.
 <nav class="et-langues" aria-label="{{ i18n.langue }}">
 {%- for l in site.data.langues -%}
   {%- if l.code == lang -%}
-  <span class="et-langue et-langue-active" aria-current="true">{{ l.drapeau }} {{ l.nom }}</span>
+  <span class="et-langue et-langue-active" aria-current="true">{% include drapeau.html langue=l %}{{ l.nom }}</span>
   {%- else -%}
-  <a class="et-langue" href="{{ site.racine }}{{ l.prefixe }}{{ adresse }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.drapeau }} {{ l.nom }}</a>
+  <a class="et-langue" href="{{ site.racine }}{{ l.prefixe }}{{ adresse }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{% include drapeau.html langue=l %}{{ l.nom }}</a>
   {%- endif -%}
 {%- endfor -%}
 </nav>

@@ -23,6 +23,7 @@ polonais, portugais, italien et néerlandais, chacune sous son préfixe
 | `404.html` | Renvoie vers la page française quand une page n'est pas encore traduite |
 | `_includes/` | Tableaux de projets, cartes de pôle, fleur, galeries, liens de retour |
 | `_sass/` | Le thème de couleurs et le CSS maison |
+| `assets/drapeaux/` | Un drapeau par langue (SVG 4:3), pour le menu de langue |
 | `assets/icones/` | Une vignette ronde par projet — **générée**, voir plus bas |
 | `assets/images/` | Les images reprises des dépôts et les captures des cartes — **générées** |
 | `scripts/check_projets.py` | Les contrôles repris par le pre-commit |
@@ -140,7 +141,9 @@ langue de mener à la même page.
 
 Ajouter une langue :
 
-1. Une entrée dans `_data/langues.yml`.
+1. Une entrée dans `_data/langues.yml`, et son drapeau dans
+   `assets/drapeaux/` (une image et non un émoji : Windows n'a pas les émojis
+   de drapeau et affiche deux lettres à la place).
 2. `_langues/<code>.yml` : copier celui d'une autre langue et le traduire.
 3. Son bloc dans `_data/interface.yml`, et sa clé dans les `noms` et les
    `resume` de `_data/poles.yml` et `_data/projets.yml`.

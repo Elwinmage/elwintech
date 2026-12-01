@@ -5,13 +5,13 @@ the links are built).
 {%- include langue.html -%}
 {%- if site.data.langues.size > 1 -%}
 <details class="et-menu-langues">
-  <summary aria-label="{{ i18n.langue }}"><span aria-hidden="true">🌐</span> {{ langue.nom | default: lang }}</summary>
+  <summary aria-label="{{ i18n.langue }}">{% if langue %}{% include drapeau.html langue=langue %}{% endif %}{{ langue.nom | default: lang }}</summary>
   <ul>
   {%- for l in site.data.langues -%}
     {%- if l.code == lang -%}
-    <li><span aria-current="true">{{ l.nom }}</span></li>
+    <li><span aria-current="true">{% include drapeau.html langue=l %}{{ l.nom }}</span></li>
     {%- else -%}
-    <li><a href="{{ site.racine }}{{ l.prefixe }}{{ adresse }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.nom }}</a></li>
+    <li><a href="{{ site.racine }}{{ l.prefixe }}{{ adresse }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{% include drapeau.html langue=l %}{{ l.nom }}</a></li>
     {%- endif -%}
   {%- endfor -%}
   </ul>

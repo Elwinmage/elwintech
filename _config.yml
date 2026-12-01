@@ -35,6 +35,11 @@ kramdown:
     mdash: "---"
     ndash: "--"
 
+# Google Tag Manager container loaded on every page of the published site, in
+# every language (see _includes/head_custom.html). A local preview loads
+# nothing; leave it empty to load nothing at all.
+google_tag_manager: GTM-TCRWNTGR
+
 # --- just-the-docs ---------------------------------------------------------
 
 color_scheme: elwintech

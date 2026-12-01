@@ -7,3 +7,12 @@
 <link rel="alternate" hreflang="{{ l.code }}" href="{{ site.url }}{{ site.racine }}{{ l.prefixe }}{{ page.url }}" />
 {%- endfor %}
 {%- endunless %}
+{%- if site.google_tag_manager and site.google_tag_manager != "" and jekyll.environment == "production" %}
+<!-- Google Tag Manager: only on the published site (JEKYLL_ENV=production) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id={{ site.google_tag_manager }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+{%- endif %}

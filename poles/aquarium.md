@@ -28,6 +28,8 @@ les autres pôles.
 
 {% include galerie.html dossier="aquarium" taille="large" images="vue-aquarium.webp|La vue aquarium : le bac, son vivant et ses mesures, dans un tableau de bord;entretien.png|L'entretien : ce qui est en retard, ce qui arrive, par équipement;distributeur.png|Le distributeur de nourriture : créneaux, portions, prochaine distribution;energy-backup.png|Energy Backup : qui est alimenté par la batterie pendant une coupure" %}
 
+{% include videos.html videos="aquarium-freshwater|D'une photo à un bac d'eau douce;aquarium-reef|D'une photo à un récifal de 2000 L;assisted-dosing|Dosage assisté : KH, iode et reef-colorimeter sur trois pompes doseuses" %}
+
 ## Documentation détaillée
 
 Les tableaux de compatibilité appareil par appareil, les guides de calibration

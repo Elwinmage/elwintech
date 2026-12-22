@@ -1,0 +1,21 @@
+{%- comment -%}
+Captioned videos hosted by the ReefTech site (reeftank/assets/videos/): this
+site does not keep a second copy of files that size. Nothing is loaded before
+the reader presses play, except the poster.
+Usage:
+  {% include videos.html videos="aquarium-reef|Caption A;assisted-dosing|Caption B" %}
+Each entry is "name|caption"; the site holds <name>.mp4 and <name>-poster.webp.
+{%- endcomment -%}
+{%- assign entrees = include.videos | split: ";" -%}
+{%- assign base = site.url | append: '/reeftank/assets/videos/' -%}
+<div class="et-galerie et-galerie-large">
+{%- for entree in entrees -%}
+  {%- assign champs = entree | strip | split: "|" -%}
+  <figure>
+    <video controls playsinline preload="none" poster="{{ base }}{{ champs[0] }}-poster.webp">
+      <source src="{{ base }}{{ champs[0] }}.mp4" type="video/mp4">
+    </video>
+    <figcaption>{{ champs[1] }}</figcaption>
+  </figure>
+{%- endfor -%}
+</div>

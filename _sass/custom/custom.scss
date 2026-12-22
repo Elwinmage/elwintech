@@ -175,6 +175,15 @@ table.et-projets {
   }
 }
 
+.et-galerie video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid $border-color;
+  border-radius: 0.4rem;
+  background: #000;
+}
+
 .et-galerie-large {
   grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
   align-items: start;

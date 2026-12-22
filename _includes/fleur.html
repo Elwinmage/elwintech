@@ -6,7 +6,8 @@ Same design as the flower of the reeftank site, but nothing is generated: the
 petals are the projects of the pôle that have an icon, in file order, and
 their position is worked out by the browser (CSS sin/cos) from one angle.
 Works with CSS alone; the script only lights related projects and handles the
-two-step tap on touch screens. Styles live in _sass/custom/custom.scss.
+two-step tap on touch screens. Above ten petals the icons shrink, or one would
+cover the name of its neighbour. Styles live in _sass/custom/custom.scss.
 {%- endcomment -%}
 {%- include langue.html -%}
 {%- assign urls = site.html_pages | map: "url" -%}
@@ -17,7 +18,7 @@ two-step tap on touch screens. Styles live in _sass/custom/custom.scss.
   {%- endif -%}
 {%- endfor -%}
 {%- assign n = petales | size -%}
-<nav class="eco-flower" aria-label="{{ i18n.fleur_label }} {{ include.titre }}" data-open="{{ i18n.fleur_ouvrir | escape }}" data-hint="{{ include.texte | escape }}">
+<nav class="eco-flower"{% if n > 10 %} style="--w:16%"{% endif %} aria-label="{{ i18n.fleur_label }} {{ include.titre }}" data-open="{{ i18n.fleur_ouvrir | escape }}" data-hint="{{ include.texte | escape }}">
   <div class="eco-center">
     <strong>{{ include.titre }}</strong>
     <span>{{ include.texte }}</span>

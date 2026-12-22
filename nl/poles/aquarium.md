@@ -28,6 +28,8 @@ worden door de andere onderdelen overgenomen.
 
 {% include galerie.html dossier="aquarium" taille="large" images="vue-aquarium.webp|De aquariumweergave: de bak, zijn bewoners en zijn metingen, in een dashboard;entretien.png|Het onderhoud: wat achterstaat, wat eraan komt, per toestel;distributeur.png|De voederautomaat: tijdvakken, porties, volgende voederbeurt;energy-backup.png|Energy Backup: wat de batterij voedt tijdens een stroomstoring" %}
 
+{% include videos.html videos="aquarium-freshwater|Van een foto naar een zoetwaterbak;aquarium-reef|Van een foto naar een rif van 2000 L;assisted-dosing|Geassisteerd doseren: KH, jodium en reef-colorimeter op drie doseerpompen" %}
+
 ## Uitgebreide documentatie
 
 De compatibiliteitstabellen per apparaat, de handleidingen voor het kalibreren

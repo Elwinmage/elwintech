@@ -21,7 +21,7 @@ polonais, portugais, italien et néerlandais, chacune sous son préfixe
 | `_data/interface.yml` | Les textes de l'interface (en-têtes de tableau, états, retour…) dans chaque langue |
 | `_langues/<code>.yml` | Les réglages Jekyll propres à une langue : adresse, textes du thème, exclusions |
 | `404.html` | Renvoie vers la page française quand une page n'est pas encore traduite |
-| `_includes/` | Tableaux de projets, cartes de pôle, fleur, galeries, liens de retour |
+| `_includes/` | Tableaux de projets, cartes de pôle, fleur, galeries, vidéos, liens de retour |
 | `_sass/` | Le thème de couleurs et le CSS maison |
 | `assets/drapeaux/` | Un drapeau par langue (SVG 4:3), pour le menu de langue |
 | `assets/icones/` | Une vignette ronde par projet — **générée**, voir plus bas |

@@ -28,6 +28,8 @@ retoman las demás secciones.
 
 {% include galerie.html dossier="aquarium" taille="large" images="vue-aquarium.webp|La vista del acuario: el tanque, sus seres vivos y sus medidas, en un panel;entretien.png|El mantenimiento: lo que va con retraso, lo que llega, por equipo;distributeur.png|El comedero: franjas horarias, raciones, próxima toma;energy-backup.png|Energy Backup: qué alimenta la batería durante un corte de luz" %}
 
+{% include videos.html videos="aquarium-freshwater|De una foto a un acuario de agua dulce;aquarium-reef|De una foto a un arrecife de 2000 L;assisted-dosing|Dosificación asistida: KH, yodo y reef-colorimeter en tres bombas dosificadoras" %}
+
 ## Documentación detallada
 
 Las tablas de compatibilidad aparato por aparato, las guías de calibración de

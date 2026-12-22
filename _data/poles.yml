@@ -20,14 +20,14 @@
   ordre: 10
   page: /poles/aquarium/
   resume:
-    fr: "Pilotage et entretien d'un aquarium récifal : Red Sea ReefBeat, Aqua Medic, VSON, suivi des paramètres et du vivant."
-    en: "Running and maintaining a reef aquarium: Red Sea ReefBeat, Aqua Medic, VSON, water parameters and livestock tracking."
-    es: "Control y mantenimiento de un acuario de arrecife: Red Sea ReefBeat, Aqua Medic, VSON, seguimiento de los parámetros y de los seres vivos."
-    de: "Steuerung und Pflege eines Riffaquariums: Red Sea ReefBeat, Aqua Medic, VSON, Überwachung der Wasserwerte und des Besatzes."
-    pl: "Sterowanie akwarium rafowym i jego obsługa: Red Sea ReefBeat, Aqua Medic, VSON, śledzenie parametrów wody i obsady."
-    pt: "Controlo e manutenção de um aquário de recife: Red Sea ReefBeat, Aqua Medic, VSON, acompanhamento dos parâmetros e dos seres vivos."
-    it: "Gestione e manutenzione di un acquario di barriera: Red Sea ReefBeat, Aqua Medic, VSON, monitoraggio dei parametri e degli organismi."
-    nl: "Besturing en onderhoud van een rifaquarium: Red Sea ReefBeat, Aqua Medic, VSON, opvolging van de waterwaarden en de bewoners."
+    fr: "Pilotage et entretien d'un aquarium récifal : Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, suivi des paramètres et du vivant."
+    en: "Running and maintaining a reef aquarium: Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, water parameters and livestock tracking."
+    es: "Control y mantenimiento de un acuario de arrecife: Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, seguimiento de los parámetros y de los seres vivos."
+    de: "Steuerung und Pflege eines Riffaquariums: Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, Überwachung der Wasserwerte und des Besatzes."
+    pl: "Sterowanie akwarium rafowym i jego obsługa: Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, śledzenie parametrów wody i obsady."
+    pt: "Controlo e manutenção de um aquário de recife: Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, acompanhamento dos parâmetros e dos seres vivos."
+    it: "Gestione e manutenzione di un acquario di barriera: Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, monitoraggio dei parametri e degli organismi."
+    nl: "Besturing en onderhoud van een rifaquarium: Red Sea ReefBeat, Aqua Medic, Chihiros, Seneye, VSON, opvolging van de waterwaarden en de bewoners."
 
 - id: maison
   nom: Maison

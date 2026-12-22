@@ -27,6 +27,8 @@ without network access — are the ones the other sections reuse.
 
 {% include galerie.html dossier="aquarium" taille="large" images="vue-aquarium.webp|The aquarium view: the tank, its livestock and its measurements, in a dashboard;entretien.png|Maintenance: what is overdue, what is coming, by piece of equipment;distributeur.png|The feeder: time slots, portions, next feeding;energy-backup.png|Energy Backup: what the battery powers during a power cut" %}
 
+{% include videos.html videos="aquarium-freshwater|From a photo to a freshwater tank;aquarium-reef|From a photo to a 2000 L reef;assisted-dosing|Assisted dosing: KH, iodine and reef-colorimeter on three dosing pumps" %}
+
 ## Detailed documentation
 
 The device-by-device compatibility tables, the probe calibration guides and

@@ -57,7 +57,7 @@
   magasin: true
   icone: ha-reefbeat-component.webp
   famille: integration
-  liens: [ha-reef-card, ha-reef-blueprints, reefbeatEnergyBackup]
+  liens: [ha-reef-card, ha-reef-blueprints, reefbeatEnergyBackup, reef-colorimeter]
   page: ~
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
@@ -78,18 +78,18 @@
   magasin: true
   icone: ha-aquamedic-component.webp
   famille: integration
-  liens: [ha-reef-card, ha-reef-blueprints]
+  liens: [ha-reef-card, ha-reef-blueprints, reef-colorimeter]
   page: ~
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
-    fr: "Pompes de brassage, de remontée et écumeurs Aqua Medic, via l'API Gizwits."
-    en: "Aqua Medic wavemakers, return pumps and skimmers, through the Gizwits API."
-    es: "Bombas de movimiento, de retorno y skimmers Aqua Medic, mediante la API de Gizwits."
-    de: "Strömungspumpen, Rückförderpumpen und Abschäumer von Aqua Medic, über die Gizwits-API."
-    pl: "Pompy cyrkulacyjne, pompy powrotne i odpieniacze Aqua Medic, przez API Gizwits."
-    pt: "Bombas de circulação, de retorno e escumadores Aqua Medic, através da API Gizwits."
-    it: "Pompe di movimento, di risalita e schiumatoi Aqua Medic, tramite l'API Gizwits."
-    nl: "Stromingspompen, opvoerpompen en eiwitafschuimers van Aqua Medic, via de Gizwits-API."
+    fr: "Pompes de brassage, de remontée, doseuses et écumeurs Aqua Medic, via l'API Gizwits."
+    en: "Aqua Medic wavemakers, return pumps, dosing pumps and skimmers, through the Gizwits API."
+    es: "Bombas de movimiento, de retorno, dosificadoras y skimmers Aqua Medic, mediante la API de Gizwits."
+    de: "Strömungspumpen, Rückförderpumpen, Dosierpumpen und Abschäumer von Aqua Medic, über die Gizwits-API."
+    pl: "Pompy cyrkulacyjne, powrotne i dozujące oraz odpieniacze Aqua Medic, przez API Gizwits."
+    pt: "Bombas de circulação, de retorno, doseadoras e escumadores Aqua Medic, através da API Gizwits."
+    it: "Pompe di movimento, di risalita, dosatrici e schiumatoi Aqua Medic, tramite l'API Gizwits."
+    nl: "Stromingspompen, opvoerpompen, doseerpompen en eiwitafschuimers van Aqua Medic, via de Gizwits-API."
 
 - slug: ha-vson-component
   nom: VSON
@@ -215,7 +215,7 @@
   magasin: true
   icone: ha-reeftank-component.webp
   famille: contenu
-  liens: [ha-reef-card, reeftank-catalog]
+  liens: [ha-reef-card, reeftank-catalog, reef-colorimeter]
   page: ~
   externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
@@ -713,18 +713,49 @@
     it: Colorimetro
     nl: Colorimeter
   poles: [materiel, aquarium]
-  depot: ~
-  statut: idee
+  depot: reef-colorimeter
+  statut: en-cours
   magasin: false
-  icone: ~
+  icone: reef-colorimeter.webp
+  famille: materiel
+  liens: [ha-reeftank-component, ha-reefbeat-component, ha-aquamedic-component]
   page: ~
-  externe: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
   resume:
-    fr: "Lire les tests d'eau colorimétriques en photo, dans une chambre d'analyse imprimée en 3D."
-    en: "Reading colorimetric water tests from a photo, in a 3D-printed analysis chamber."
-    es: "Leer los test de agua colorimétricos con una foto, en una cámara de análisis impresa en 3D."
-    de: "Kolorimetrische Wassertests per Foto auslesen, in einer 3D-gedruckten Messkammer."
-    pl: "Odczyt kolorymetrycznych testów wody ze zdjęcia, w komorze analitycznej wydrukowanej w 3D."
-    pt: "Ler os testes de água colorimétricos por fotografia, numa câmara de análise impressa em 3D."
-    it: "Leggere i test colorimetrici dell'acqua da una foto, in una camera di analisi stampata in 3D."
-    nl: "Colorimetrische watertests aflezen van een foto, in een 3D-geprinte analysekamer."
+    fr: "Lit les tests d'eau colorimétriques à la place de l'œil, dans une chambre imprimée en 3D, et rapporte la nouvelle dose que proposent les pompes doseuses."
+    en: "Reads colorimetric water tests in place of the eye, in a 3D-printed chamber, and brings the new dose the dosing pumps propose."
+    es: "Lee los test de agua colorimétricos en lugar del ojo, en una cámara impresa en 3D, y trae la nueva dosis que proponen las bombas dosificadoras."
+    de: "Liest kolorimetrische Wassertests anstelle des Auges, in einer 3D-gedruckten Kammer, und bringt die neue Dosis, die die Dosierpumpen vorschlagen."
+    pl: "Odczytuje kolorymetryczne testy wody zamiast oka, w komorze wydrukowanej w 3D, i podaje nową dawkę proponowaną przez pompy dozujące."
+    pt: "Lê os testes de água colorimétricos no lugar do olho, numa câmara impressa em 3D, e traz a nova dose proposta pelas bombas doseadoras."
+    it: "Legge i test colorimetrici dell'acqua al posto dell'occhio, in una camera stampata in 3D, e riporta la nuova dose proposta dalle pompe dosatrici."
+    nl: "Leest colorimetrische watertests af in plaats van het oog, in een 3D-geprinte kamer, en geeft de nieuwe dosis die de doseerpompen voorstellen."
+
+- slug: reef-co2-scrubber
+  nom: Épurateur de CO₂
+  noms:
+    en: CO₂ scrubber
+    es: Depurador de CO₂
+    de: CO₂-Abscheider
+    pl: Pochłaniacz CO₂
+    pt: Depurador de CO₂
+    it: Scrubber di CO₂
+    nl: CO₂-scrubber
+  poles: [materiel, aquarium]
+  depot: reef-co2-scrubber
+  statut: en-cours
+  magasin: false
+  icone: reef-co2-scrubber.webp
+  famille: materiel
+  liens: []
+  page: ~
+  externe: https://elwinmage.github.io/reeftank/fr.html
+  resume:
+    fr: "Un épurateur de CO₂ imprimé en 3D qui remonte le pH du bac, avec son usure, son débit d'air et ses alertes dans Home Assistant."
+    en: "A 3D-printed CO₂ scrubber that raises the pH of the tank, with its usage, its air flow and its alerts in Home Assistant."
+    es: "Un depurador de CO₂ impreso en 3D que sube el pH del acuario, con su desgaste, su caudal de aire y sus alertas en Home Assistant."
+    de: "Ein 3D-gedruckter CO₂-Abscheider, der den pH-Wert des Beckens hebt, mit Verbrauch, Luftstrom und Warnungen in Home Assistant."
+    pl: "Wydrukowany w 3D pochłaniacz CO₂, który podnosi pH akwarium, z zużyciem, przepływem powietrza i alertami w Home Assistant."
+    pt: "Um depurador de CO₂ impresso em 3D que sobe o pH do aquário, com o seu consumo, o seu fluxo de ar e os seus alertas no Home Assistant."
+    it: "Uno scrubber di CO₂ stampato in 3D che alza il pH della vasca, con consumo, flusso d'aria e avvisi in Home Assistant."
+    nl: "Een 3D-geprinte CO₂-scrubber die de pH van de bak verhoogt, met verbruik, luchtstroom en meldingen in Home Assistant."

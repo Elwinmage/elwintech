@@ -28,6 +28,8 @@ Netzwerkzugriff — werden von den anderen Bereichen übernommen.
 
 {% include galerie.html dossier="aquarium" taille="large" images="vue-aquarium.webp|Die Aquarienansicht: das Becken, sein Besatz und seine Messwerte, in einem Dashboard;entretien.png|Die Wartung: was überfällig ist, was ansteht, je Gerät;distributeur.png|Der Futterautomat: Zeitfenster, Portionen, nächste Fütterung;energy-backup.png|Energy Backup: was die Batterie bei einem Stromausfall versorgt" %}
 
+{% include videos.html videos="aquarium-freshwater|Vom Foto zum Süßwasserbecken;aquarium-reef|Vom Foto zum Riffbecken mit 2000 L;assisted-dosing|Assistierte Dosierung: KH, Iod und reef-colorimeter an drei Dosierpumpen" %}
+
 ## Ausführliche Dokumentation
 
 Die Kompatibilitätstabellen Gerät für Gerät, die Anleitungen zur Kalibrierung

@@ -27,6 +27,8 @@ karta bez dostępu do sieci — przejmują pozostałe działy.
 
 {% include galerie.html dossier="aquarium" taille="large" images="vue-aquarium.webp|Widok akwarium: zbiornik, jego obsada i pomiary, na pulpicie;entretien.png|Konserwacja: co jest zaległe, co nadchodzi, według urządzenia;distributeur.png|Karmnik: pory, porcje, następne karmienie;energy-backup.png|Energy Backup: co zasila bateria podczas awarii prądu" %}
 
+{% include videos.html videos="aquarium-freshwater|Od zdjęcia do akwarium słodkowodnego;aquarium-reef|Od zdjęcia do rafy 2000 L;assisted-dosing|Dozowanie wspomagane: KH, jod i reef-colorimeter na trzech pompach dozujących" %}
+
 ## Szczegółowa dokumentacja
 
 Tabele zgodności urządzenie po urządzeniu, poradniki kalibracji sond i modele
